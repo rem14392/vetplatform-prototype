@@ -1,2 +1,179 @@
-# vetplatform-prototype
-Clickable bilingual prototype of a dealer network and customer retention platform (fictional sample data)
+# Platform prototype
+
+A clickable prototype of the platform specified in `../docs/requirements-final.md`: Dealer Network Management, Customer Retention and the veterinary-medicine manufacturing ERP, in Vietnamese (default) and English.
+
+There is no backend and no build step. Everything runs in the browser, and data is kept in the browser's local storage. All company, dealer, product and person names are fictional sample data.
+
+## Run it
+
+Serve the folder with caching turned off, so the browser always shows the latest version:
+
+```text
+python tools/serve.py
+http://127.0.0.1:8765
+```
+
+Opening `index.html` directly also works. Avoid `python -m http.server`: browsers cache its pages and keep showing an old version after changes.
+
+The dark bar at the top belongs to the prototype, not the product. Use it to switch:
+
+- **App:** management portal, sales mobile app, warehouse and factory app, dealer portal.
+- **Signed in as:** one of the sample people; what you see and can do follows their role.
+- **Tenant:** shown when the person belongs to more than one organization (the independent agent).
+- **Language:** Vietnamese or English.
+- **Offline:** simulates a lost connection for the device apps.
+- **Presenter mode:** hides this bar and opens a branded sign-in screen, so a customer sees a product rather than a test harness. Move the pointer to the top edge of the screen, or press Alt+Shift+P, to bring the bar back.
+- **Scope:** "Keeping customers when people leave" trims the management menu to customer continuity, the dealer network, customer retention and employees, and drops the factory app from the sign-in screen. Every other screen still opens from a link. "Whole platform" shows everything.
+- **Feedback (n):** lists every comment collected so far, exports them to a CSV file for Excel, or clears them.
+- **Reset sample data:** discards every change.
+
+The **Góp ý / Feedback** button in the top bar (beside the phone in the mobile app) lets the customer comment on the screen they are looking at. Each comment records the screen, the sample person and app in use, and a kind (idea, problem, question, like). Comments stay in this browser and survive Reset sample data, so export them before switching computers.
+
+The moon icon in the top bar switches to dark mode; the arrow icon signs out to the sign-in screen. Each tenant has its own logo and colours under Administration › Tenant settings › Brand (Phú Điền Feed is brown and Sao Biển Aqua is sea blue, to show the difference). On a narrow screen the menu becomes a drawer behind the menu button.
+
+In the management portal, menu groups open on click, and "Find a feature" at the top of the menu searches every screen without needing Vietnamese accents. Opening the dealer portal as an internal user offers a one-click switch to a sample dealer user.
+
+Electronic signatures ask for a PIN; the prototype PIN is `1234`.
+
+## Sample tenants
+
+One code base serves every business in feed and veterinary medicines (ADR 0003). Each tenant enables product classes and species groups instead of picking one industry:
+
+| Tenant | Product classes | Species groups | Sign in as |
+|---|---|---|---|
+| An Khang Vet | Veterinary drugs, vaccines and biologicals | Livestock, poultry | Trần Minh Khang and everyone below |
+| Phú Điền Feed | Compound feed, premix, feed additives | Livestock, poultry | Lâm Phú Điền |
+| Sao Biển Aqua | Compound feed (shrimp and fish), feed additives, aquaculture environment products, veterinary drugs | Aquaculture | Huỳnh Thanh Tùng (owner), Trương Mỹ Linh (area manager), Lê Hoàng Phúc, Nguyễn Thị Diễm, Thạch Văn Sang (sales), Đoàn Ngọc Hân (dealer care) |
+
+Administration › Tenant settings › Product classes & species turns classes and groups on and off. At least one of each must stay on, a class with active products cannot be turned off, and every change is audited with the before and after sets. Company-specific species, such as a local fish name, can be added there in both languages.
+
+## Sample people
+
+| Person | Role | Good for showing |
+|---|---|---|
+| Trần Minh Khang | Tenant owner | Everything |
+| Lê Thị Hương | Sales director | Approvals, risk, handover sign-off |
+| Phạm Quốc Bảo | Area manager | Team portfolio, assignments, handover management |
+| Nguyễn Văn Tâm | Sales representative | Six dealers that depend on him alone |
+| Đỗ Thị Lan, Huỳnh Gia Huy | Sales representatives | Successors; Huy prefers English |
+| Võ Thành Đạt | Independent agent | Two tenants, one identity, no data crossing |
+| Bùi Thị Mai | Dealer care | Cases, loyalty, campaigns |
+| Hoàng Văn Sơn, Tạ Thị Bích | Finance controller, accountant | Journals, receipts, period close |
+| Đặng Thị Thu, Quách Văn Long | Procurement officer, manager | Purchase orders and their approval |
+| Lý Văn Hùng, Cao Thị Diệp | Warehouse operator, manager | Receiving, picking, adjustments |
+| Trịnh Quang Huy | Production planner | Planning, production orders |
+| Mai Văn Phúc, Lưu Thị Kim | Production operators | Batch record steps, performer and verifier |
+| Ngô Thị Yến | QC analyst | Inspections |
+| Vũ Đức Anh | QA approver | Batch release, deviations, recall |
+| Phan Thị Ngọc | Regulatory affairs | Registrations, controlled substances |
+| Dương Thị Hoa | HR manager | Departures, leave, payroll |
+| Tô Minh Đức | Tenant administrator | Settings, roles, audit, localization, monitoring |
+| Châu Văn Lợi, Susan Trương | Dealer owner, dealer staff | Dealer portal in Vietnamese and in English |
+| Platform Operations | Platform administrator | No access to tenant business data |
+
+## Walkthroughs
+
+**Before anyone leaves (the core value)**
+
+1. As the owner, the first menu item is Customer continuity. It opens on the continuity index: how much of today's revenue would stay if each dealer's salesperson left tomorrow.
+2. Under "If this person left tomorrow", open the simulation for Nguyễn Văn Tâm. Nothing is changed and he cannot see it. It shows the dealers and revenue at stake and proposes backups.
+3. Apply the proposed backups, or fix single gaps from the worklist (assign a backup, schedule a manager introduction, invite the dealer to the portal). The index moves immediately.
+4. Open any dealer and look at the Departure readiness tab for the checklist behind its score.
+5. Open Dealer map in the Dealer network menu: every dealer is a dot sized by sales and coloured by readiness. Pick one to see who looks after it and what is at stake if that person left.
+
+**The same platform in another sector**
+
+1. Sign in as Huỳnh Thanh Tùng (Sao Biển Aqua, from "Someone else" on the sign-in screen or the prototype bar). The brand, menu wording and products change; the continuity cockpit works exactly as it does for An Khang.
+2. Open the simulation for Lê Hoàng Phúc: he alone holds the five southwest-coast shrimp dealers, none with a backup.
+3. Open Dealer map: shrimp shops along the coast, pangasius stores along the river, filtered by region.
+4. Open Products: shrimp and fish feed in 25 kg bags, pond-bottom probiotics, water treatment and an aquaculture drug, each in its product class and only for aquaculture species.
+
+**Ask the AI assistant**
+
+Use the "Ask the AI assistant" button at the bottom right of any portal page, or AI decision assistant in the menu. Try the suggested questions, in Vietnamese or English:
+
+- "I want to enter the Northern market. How many salespeople do I need and what should the sales strategy be?" Then ask again with "40% coverage".
+- "Why are Sông Hậu's sales falling and how do we keep them?" Then confirm one of the suggested actions.
+- "What happens if Nguyễn Văn Tâm leaves?"
+- "Brief a successor on Hòa Bình."
+
+Every answer lists its evidence, assumptions, data sources and confidence. Sign in as a sales representative and ask about another person's departure to see a refusal. The assistant in this prototype is simulated: answers are computed by rules over the sample data, with no language model.
+
+**A salesperson resigns**
+
+1. As the owner, open Risk in the Customer retention menu: Tâm's dealers score high because one person holds almost every interaction.
+2. As the HR manager, open Employees, choose Nguyễn Văn Tâm, record the departure. An offboarding case and a handover case open with a snapshot of his portfolio.
+3. Still as HR, restrict access. Switch to Tâm: he can read but not write.
+4. As the area manager, open the handover: assess risk, choose a successor per dealer, transfer. Assignments, open commitments and tasks move; history stays.
+5. Notify dealers. Each notice is written in that contact's own language.
+6. As a successor, tick the checklist and confirm acceptance. As the sales director, review and approve completion with a signature. Completion is refused while anything mandatory is open.
+7. As HR, revoke access at any point: it never waits for the handover. Switch to Tâm to see the locked-out screen.
+8. Monitoring in the Customer retention menu now tracks his former dealers at 30, 60 and 90 days.
+
+**An agent working for two manufacturers**
+
+Sign in as Võ Thành Đạt. Switch tenant in the prototype bar: each side shows only its own dealers. As the sales director, terminate his agreement in An Khang Vet; his Phú Điền Feed access is untouched.
+
+**Order to cash**
+
+As a sales representative, create a sales order. Try Flor-K (expired registration: blocked), a discount above 8% (goes to approval, and you cannot approve your own), or dealer Tám Hiền (expired trading license: approval). Confirm, allocate (earliest expiry first), plan and dispatch the delivery as warehouse staff, confirm delivery, invoice, then record the receipt as finance. Journals post themselves and always balance.
+
+**Purchase to stock**
+
+As procurement, issue a purchase order (the disqualified supplier is refused). As warehouse staff, receive it: lots arrive in quarantine and cannot be used. As QC, sample and record results; as QA, release. Match the supplier bill, then pay it with a different approver.
+
+**Make and release a batch**
+
+As the planner, release a production order against an approved formula. As an operator in the factory app, dispense by scanning lots and run the batch record step by step; a critical step needs a second person to verify. As QC, test the finished lot. As QA, release it: the producer cannot release their own batch, and an open critical deviation blocks release.
+
+**Recall**
+
+As QA, open Traceability, pick lot TP2609-011 and see where it came from and which dealers received it. Start a recall and approve it: affected lots are blocked and the dealers see a notice in their portal.
+
+**Languages**
+
+Switch language at any time. Edit a product name in both languages, sign in as Susan Trương to see the dealer portal in English, or open Localization in Administration to rename a term for the whole tenant.
+
+**Monitoring**
+
+Open System health in Administration: every action you performed is a trace with a span waterfall, linked to its audit record. Use the incident simulator to watch an alert fire and recover.
+
+## Tests
+
+```text
+node tools/smoke.js                 every route, every person, both languages
+node tools/scenario-dnm.js          dealer network, offboarding, handover
+node tools/scenario-crp.js          risk, retention, loyalty, dealer care
+node tools/scenario-continuity.js   continuity index, departure simulation, AI assistant
+node tools/scenario-supply.js       products, formulas, procurement, inventory
+node tools/scenario-mfg.js          production, quality, traceability, recall
+node tools/scenario-sales.js        order to cash, delivery, commission
+node tools/scenario-finance.js      ledger, periods, receivables, payroll
+node tools/scenario-kernel.js       settings, roles, import, localization, tracing
+node tools/scenario-reports.js      dashboards
+node tools/scenario-apps.js         sales mobile and dealer portal
+node tools/scenario-factory.js      warehouse and factory app
+```
+
+Each scenario loads only its own modules by default; prefix with `ALL=1` to run it with everything loaded.
+
+## Layout
+
+```text
+index.html          css/app.css
+js/core/            language, data store, permissions, UI kit, entity engine, shared services, shell
+js/data/            shared dictionary and sample data
+js/modules/         one file per business area (dnm-*, crp-*, erp-*, kernel-*, reports, home)
+js/apps/            sales mobile, warehouse and factory, dealer portal
+tools/              headless smoke and scenario tests
+DEV-GUIDE.md        how the pieces fit, for anyone extending the prototype
+```
+
+## What this prototype is not
+
+- The AI assistant is rule-based over the sample data; no language model is called. Market figures are sample estimates.
+- No server, database, real authentication or real integrations. Tenant isolation, tracing, messaging channels, e-invoicing and bank statements are simulated in the browser.
+- A failed action is not rolled back as a database transaction would be; guards run before changes to compensate.
+- Regulatory, tax, accounting and payroll rules are illustrative configuration, not validated legal content.
+- Quarantined lots cannot be moved between warehouses; only released lots transfer.
+- Data import covers dealers only.

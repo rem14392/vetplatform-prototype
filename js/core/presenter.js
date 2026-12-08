@@ -1,0 +1,100 @@
+(function (P) {
+  const UI = P.ui, h = P.h;
+  P.i18n.add({
+    'pr.mode': ['Chế độ trình chiếu', 'Presenter mode'],
+    'pr.hint': ['Ẩn thanh công cụ mẫu. Di chuột lên mép trên màn hình hoặc nhấn Alt+Shift+P để hiện lại.', 'Hides the prototype bar. Move the pointer to the top edge or press Alt+Shift+P to bring it back.'],
+    'si.title': ['Đăng nhập', 'Sign in'],
+    'si.sub': ['Chọn một người dùng mẫu để xem nền tảng đúng theo vai trò của họ.', 'Choose a sample user to see the platform exactly as their role does.'],
+    'si.tagline': ['Quản lý mạng lưới đại lý, giữ chân khách hàng và sản xuất thuốc thú y trên một nền tảng.', 'Dealer network, customer retention and veterinary-medicine manufacturing on one platform.'],
+    'si.p1': ['Không mất khách khi nhân viên kinh doanh nghỉ việc', 'Keep customers when a salesperson leaves'],
+    'si.p2': ['Toàn bộ mạng lưới đại lý, lịch sử và cam kết ở một nơi', 'Every dealer, its history and commitments in one place'],
+    'si.p3': ['Từ nguyên liệu đến lô thành phẩm đạt GMP', 'From raw material to GMP-released batch'],
+    'si.others': ['Người dùng khác', 'Someone else'],
+    'si.email': ['Email', 'Email'],
+    'si.openIn': ['Mở', 'Open'],
+    'si.go': ['Đăng nhập', 'Sign in'],
+    'si.noPassword': ['Bản mẫu: không cần mật khẩu. Sản phẩm thật dùng đăng nhập một lần (SSO) của doanh nghiệp.', 'Prototype: no password needed. The product signs in through the company’s single sign-on.'],
+    'si.sample': ['Dữ liệu mẫu, mọi tên đều là hư cấu', 'Sample data; every name is fictional'],
+    'si.signOut': ['Đăng xuất', 'Sign out'],
+    'pr.scope': ['Phạm vi', 'Scope'],
+    'pr.scope.all': ['Toàn bộ nền tảng', 'Whole platform'],
+    'pr.scope.core': ['Giữ khách khi nhân sự rời đi', 'Keeping customers when people leave'],
+  });
+
+  const PKEY = 'vp.presenter';
+  const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  P.presenter = {
+    on: () => stored(PKEY) === '1',
+    toggle() {
+      const next = !P.presenter.on();
+      try { localStorage.setItem(PKEY, next ? '1' : '0'); } catch (e) { /* storage blocked */ }
+      if (next) P.signOut(); else P.render();
+    },
+  };
+  const SKEY = 'vp.scope';
+  const CORE_SECTIONS = new Set(['home', 'dnm', 'crp']), CORE_ITEMS = new Set(['#/portal/employees']);
+  // the narrow scope only trims menus; every screen stays reachable by link
+  P.scope = {
+    core: () => stored(SKEY) === 'core',
+    set(v) { try { localStorage.setItem(SKEY, v); } catch (e) { /* storage blocked */ } P.render(); },
+    shows: (n) => !P.scope.core() || n.app !== 'portal' || CORE_SECTIONS.has(n.section) || CORE_ITEMS.has(n.href),
+    apps: () => (P.scope.core() ? ['portal', 'mobile'] : ['portal', 'mobile', 'factory']),
+  };
+  window.addEventListener('keydown', (e) => { if (e.altKey && e.shiftKey && e.code === 'KeyP') { e.preventDefault(); P.presenter.toggle(); } });
+
+  P.signOut = () => {
+    P.audit('SIGNED_OUT', 'user', P.session.userId);
+    P.session.signedOut = true;
+    P.auth.persist();
+    P.vsSet('si.user', P.session.userId);
+    P.render();
+  };
+  P.signIn = (userId, app) => {
+    P.session.signedOut = false;
+    P.auth.switchUser(userId);
+    const m = P.membership();
+    if (app && m && m.type !== 'DEALER' && app !== P.session.app) P.auth.switchApp(app);
+    P.audit('SIGNED_IN', 'user', userId);
+  };
+
+  P.brandMark = (cls) => {
+    const b = P.brand();
+    return b.logo ? h('img', { class: 'brand-logo' + (cls ? ' ' + cls : ''), src: b.logo, alt: '' }) : h('div', { class: 'brand-mark' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true' });
+  };
+
+  const FEATURED = ['u_owner', 'u_sd', 'u_am', 'u_s1', 'u_hr', 'u_dealer'];
+  const roleOf = (u) => { const m = (u.memberships || [])[0]; return m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : ''; };
+
+  P.signInScreen = () => {
+    const tenant = P.tenant();
+    const users = (P.db.users || []).filter((u) => (u.memberships || []).some((m) => m.type !== 'PLATFORM'));
+    const picked = P.user(P.vs('si.user', P.session.userId)) || users[0];
+    const isDealer = (picked.memberships || []).some((m) => m.type === 'DEALER');
+    const app = P.scope.apps().includes(P.vs('si.app', 'portal')) ? P.vs('si.app', 'portal') : 'portal';
+    const pick = (id) => { P.vsSet('si.user', id); P.render(); };
+    const point = (icon, key) => h('li', null, h('span', { class: 'si-ico' }, P.icon(icon)), P.t(key));
+    const featured = FEATURED.map(P.user).filter(Boolean);
+    return h('div', { class: 'signin' },
+      h('section', { class: 'signin-brand' },
+        h('div', { class: 'signin-brand-top' }, P.brandMark('brand-mark-lg'), h('strong', null, tenant.name || '')),
+        h('div', { class: 'signin-pitch' },
+          h('h1', null, P.t('si.tagline')),
+          h('ul', { class: 'signin-points' }, point('shield', 'si.p1'), point('store', 'si.p2'), point('factory', 'si.p3'))),
+        h('p', { class: 'signin-foot' }, P.t('si.sample'))),
+      h('section', { class: 'signin-panel' },
+        h('form', { class: 'signin-card', onsubmit: (e) => { e.preventDefault(); P.signIn(picked.id, isDealer ? 'dealer' : app); } },
+          h('div', { class: 'signin-head' },
+            h('h2', null, P.t('si.title')),
+            h('div', { class: 'seg seg-light', role: 'group', 'aria-label': P.t('demo.language') }, P.i18n.locales.map((l) => h('button', { type: 'button', class: l === P.locale ? 'on' : '', 'aria-pressed': l === P.locale ? 'true' : 'false', onclick: () => { try { localStorage.setItem('vp.localePinned', '1'); } catch (e) { /* storage blocked */ } P.i18n.set(l); } }, l === 'vi' ? 'Tiếng Việt' : 'English')))),
+          h('p', { class: 'muted' }, P.t('si.sub')),
+          h('div', { class: 'si-people', role: 'radiogroup', 'aria-label': P.t('demo.persona') }, featured.map((u) => h('button', { type: 'button', role: 'radio', 'aria-checked': u.id === picked.id ? 'true' : 'false', class: 'si-person' + (u.id === picked.id ? ' on' : ''), onclick: () => pick(u.id) },
+            UI.avatar(u.name), h('span', null, h('strong', null, u.name), h('small', null, roleOf(u)))))),
+          h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.others')),
+            h('select', { class: 'inp', onchange: (e) => pick(e.target.value) }, users.map((u) => h('option', { value: u.id, selected: u.id === picked.id }, u.name + ' — ' + roleOf(u))))),
+          h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.email')), h('input', { class: 'inp', type: 'email', value: picked.email || '', readonly: true, autocomplete: 'off' })),
+          isDealer ? null : h('div', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.openIn')),
+            h('div', { class: 'si-apps', role: 'radiogroup', 'aria-label': P.t('si.openIn') }, P.scope.apps().map((a) => h('button', { type: 'button', role: 'radio', 'aria-checked': a === app ? 'true' : 'false', class: 'si-app' + (a === app ? ' on' : ''), onclick: () => { P.vsSet('si.app', a); P.render(); } }, P.icon(a === 'portal' ? 'layout' : a === 'mobile' ? 'phone' : 'factory'), P.t('app.' + a))))),
+          h('button', { type: 'submit', class: 'btn btn-primary btn-big' }, P.t('si.go')),
+          h('p', { class: 'si-note' }, P.t('si.noPassword')))));
+  };
+})(window.P);
