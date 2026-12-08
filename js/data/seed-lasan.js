@@ -15,14 +15,14 @@
         { code: 'BABYLONIA', group: 'AQUACULTURE', name: L('Ốc hương', 'Spotted babylon'), custom: true },
         { code: 'MARINE_FISH', group: 'AQUACULTURE', name: L('Cá biển', 'Marine fish'), custom: true },
       ],
-      defaultLocale: 'vi', currency: 'VND', timezone: 'Asia/Ho_Chi_Minh', status: 'ACTIVE', brand: { color: '#0d6e4f', accent: '#7cc576', logo: null },
+      defaultLocale: 'vi', currency: 'VND', timezone: 'Asia/Ho_Chi_Minh', status: 'ACTIVE', brand: { color: '#11519b', accent: '#fff400', logo: null },
       settings: { registrationBlock: 'HARD', licenseBlock: 'NONE', discountApprovalPct: 8, allowNegativeStock: false, monitoringWindows: [30, 60, 90], strategicNeedsBackup: true, commissionBasis: 'INVOICE', gpsCheckIn: true,
         riskWeights: { singleContact: 25, coverage: 20, corporate: 15, digital: 10, concentration: 10, backup: 10, continuity: 10 }, riskLevels: { MEDIUM: 40, HIGH: 60, CRITICAL: 80 } } },
   ], G);
 
   const emp = (roles) => [{ tenantId: 't4', type: 'EMPLOYEE', roles, status: 'ACTIVE' }];
   S('users', [
-    { id: 'u4_owner', name: 'Lâm Hoài Nam', email: 'nam@lasan.example', locale: 'vi', memberships: emp(['TENANT_OWNER']) },
+    { id: 'u4_owner', name: 'Nguyễn Hải Đăng', email: 'dang@lasan.example', locale: 'vi', memberships: emp(['TENANT_OWNER']) },
     { id: 'u4_sd', name: 'Phan Thị Kim Ngân', email: 'ngan@lasan.example', locale: 'vi', managerId: 'u4_owner', memberships: emp(['SALES_DIRECTOR']) },
     { id: 'u4_am1', name: 'Đặng Quốc Việt', email: 'viet@lasan.example', locale: 'vi', managerId: 'u4_sd', memberships: emp(['AREA_MANAGER']) },
     { id: 'u4_am2', name: 'Huỳnh Bảo Châu', email: 'chau@lasan.example', locale: 'vi', managerId: 'u4_sd', memberships: emp(['AREA_MANAGER']) },

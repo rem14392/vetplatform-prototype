@@ -29,7 +29,7 @@ The dark bar at the top belongs to the prototype, not the product. Use it to swi
 
 The **Góp ý / Feedback** button in the top bar (beside the phone in the mobile app) lets the customer comment on the screen they are looking at. Each comment records the screen, the sample person and app in use, and a kind (idea, problem, question, like). Comments stay in this browser and survive Reset sample data, so export them before switching computers.
 
-The moon icon in the top bar switches to dark mode; the arrow icon signs out to the sign-in screen. Each tenant has its own logo and colours under Administration › Tenant settings › Brand (Phú Điền Feed is brown and Sao Biển Aqua is sea blue, to show the difference). On a narrow screen the menu becomes a drawer behind the menu button.
+The moon icon in the top bar switches to dark mode; the arrow icon signs out to the sign-in screen. Each tenant has its own logo and colours under Administration › Tenant settings › Brand (Phú Điền Feed is brown, Sao Biển Aqua is sea blue and LaSan Group uses the blue and yellow of its own website). On a narrow screen the menu becomes a drawer behind the menu button.
 
 In the management portal, menu groups open on click, and "Find a feature" at the top of the menu searches every screen without needing Vietnamese accents. Opening the dealer portal as an internal user offers a one-click switch to a sample dealer user.
 
@@ -44,7 +44,7 @@ One code base serves every business in feed and veterinary medicines (ADR 0003).
 | An Khang Vet | Veterinary drugs, vaccines and biologicals | Livestock, poultry | Trần Minh Khang and everyone below |
 | Phú Điền Feed | Compound feed, premix, feed additives | Livestock, poultry | Lâm Phú Điền |
 | Sao Biển Aqua | Compound feed (shrimp and fish), feed additives, aquaculture environment products, veterinary drugs | Aquaculture | Huỳnh Thanh Tùng (owner), Trương Mỹ Linh (area manager), Lê Hoàng Phúc, Nguyễn Thị Diễm, Thạch Văn Sang (sales), Đoàn Ngọc Hân (dealer care) |
-| LaSan Group (demo) | Feed additives, aquaculture environment products | Aquaculture, plus babylonia and marine fish | Lâm Hoài Nam (owner), Đặng Quốc Việt (area manager), Trần Gia Huy and four others (sales), KS. Mai Thành Đạt (technical support) |
+| LaSan Group (demo) | Feed additives, aquaculture environment products | Aquaculture, plus babylonia and marine fish | Nguyễn Hải Đăng (owner), Đặng Quốc Việt (area manager), Trần Gia Huy and four others (sales), KS. Mai Thành Đạt (technical support) |
 
 LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
