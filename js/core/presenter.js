@@ -80,7 +80,7 @@
         h('div', { class: 'signin-pitch' },
           h('h1', null, P.t('si.tagline')),
           h('ul', { class: 'signin-points' }, point('shield', 'si.p1'), point('store', 'si.p2'), point('factory', 'si.p3'))),
-        h('p', { class: 'signin-foot' }, P.t('si.sample'))),
+        h('p', { class: 'signin-foot' }, tenant.demoNotice ? P.L(tenant.demoNotice) : P.t('si.sample'))),
       h('section', { class: 'signin-panel' },
         h('form', { class: 'signin-card', onsubmit: (e) => { e.preventDefault(); P.signIn(picked.id, isDealer ? 'dealer' : app); } },
           h('div', { class: 'signin-head' },

@@ -44,6 +44,9 @@ One code base serves every business in feed and veterinary medicines (ADR 0003).
 | An Khang Vet | Veterinary drugs, vaccines and biologicals | Livestock, poultry | Trần Minh Khang and everyone below |
 | Phú Điền Feed | Compound feed, premix, feed additives | Livestock, poultry | Lâm Phú Điền |
 | Sao Biển Aqua | Compound feed (shrimp and fish), feed additives, aquaculture environment products, veterinary drugs | Aquaculture | Huỳnh Thanh Tùng (owner), Trương Mỹ Linh (area manager), Lê Hoàng Phúc, Nguyễn Thị Diễm, Thạch Văn Sang (sales), Đoàn Ngọc Hân (dealer care) |
+| LaSan Group (demo) | Feed additives, aquaculture environment products | Aquaculture, plus babylonia and marine fish | Lâm Hoài Nam (owner), Đặng Quốc Việt (area manager), Trần Gia Huy and four others (sales), KS. Mai Thành Đạt (technical support) |
+
+LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
 Administration › Tenant settings › Product classes & species turns classes and groups on and off. At least one of each must stay on, a class with active products cannot be turned off, and every change is audited with the before and after sets. Company-specific species, such as a local fish name, can be added there in both languages.
 

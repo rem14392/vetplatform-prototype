@@ -31,6 +31,7 @@
     const users = (P.db.users || []).map((u) => { const m = u.memberships[0]; return { value: u.id, label: u.name + ' (' + (m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : '') + ')' }; });
     return h('div', { class: 'demo-inner' },
       h('strong', { class: 'demo-title' }, P.t('demo.title')),
+      P.tenant().demoNotice ? h('span', { class: 'demo-notice', role: 'note' }, P.L(P.tenant().demoNotice)) : null,
       sel(P.t('demo.app'), P.session.app, APPS.map((a) => ({ value: a, label: P.t('app.' + a) })), P.auth.switchApp),
       sel(P.t('demo.persona'), P.session.userId, users, P.auth.switchUser),
       tenants.length > 1 ? sel(P.t('demo.tenant'), P.session.tenantId, tenants.map((t) => ({ value: t.id, label: t.name })), P.auth.switchTenant) : null,

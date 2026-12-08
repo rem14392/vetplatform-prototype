@@ -21,9 +21,10 @@
   P.groupBy = (rows, fn) => rows.reduce((m, r) => { const k = typeof fn === 'string' ? r[fn] : fn(r); (m[k] = m[k] || []).push(r); return m; }, {});
 
   P.store = {
-    // rows: array or function returning array; seeding the same collection twice appends
+    // rows: array or function returning array; seeding the same collection twice appends.
+    // pack rows are also merged into saved data, so a demo pack appears without a reset
     seed(name, rows, opts) {
-      (seeds[name] = seeds[name] || []).push(rows);
+      (seeds[name] = seeds[name] || []).push({ rows, pack: !!(opts && opts.pack) });
       if (opts && opts.global) globals.add(name);
     },
     isGlobal: (name) => globals.has(name),
@@ -34,17 +35,10 @@
       }
       const fresh = !raw;
       for (const name in seeds) {
-        if (P.db[name] && !fresh) continue;
-        P.db[name] = [];
-        for (const src of seeds[name]) {
-          const rows = typeof src === 'function' ? src() : src;
-          for (const r of rows) {
-            if (!globals.has(name) && !r.tenantId) r.tenantId = 't1';
-            if (!r.createdAt) r.createdAt = P.now();
-            if (r.rev == null) r.rev = 1;
-            P.db[name].push(r);
-          }
-        }
+        const saved = !fresh && P.db[name];
+        if (!saved) P.db[name] = [];
+        const sources = saved ? seeds[name].filter((src) => src.pack) : seeds[name];
+        for (const src of sources) addSeedRows(name, src.rows, saved);
       }
       P.db._seq = P.db._seq || {};
       P.store.save();
@@ -62,6 +56,17 @@
       location.reload();
     },
   };
+
+  function addSeedRows(name, rows, skipExisting) {
+    const have = skipExisting ? new Set(P.db[name].map((r) => r.id)) : null;
+    for (const r of typeof rows === 'function' ? rows() : rows) {
+      if (have && have.has(r.id)) continue;
+      if (!globals.has(name) && !r.tenantId) r.tenantId = 't1';
+      if (!r.createdAt) r.createdAt = P.now();
+      if (r.rev == null) r.rev = 1;
+      P.db[name].push(r);
+    }
+  }
 
   const coll = (name) => (P.db[name] = P.db[name] || []);
   const tenantOf = () => (P.session ? P.session.tenantId : 't1');
