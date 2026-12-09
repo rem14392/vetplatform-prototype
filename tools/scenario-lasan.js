@@ -17,6 +17,9 @@ check('screens render for LaSan', ['#/portal/continuity', '#/portal/continuity/s
 as('u_owner', 't1');
 check('the demo notice is shown in both languages', !!(P.db.tenants.find((t) => t.id === 't4').demoNotice || {}).en);
 check('other tenants see no LaSan data', P.all('dealerAccounts').every((d) => d.tenantId === 't1') && !P.all('products').some((p) => p.id.startsWith('p4_')));
+const groups = P.personOptions(P.db.users, 'u_owner', (u) => u.name);
+const lasanGroup = groups.find((g) => g.getAttribute('label') === 'LaSan Group');
+check('the person picker groups people by company, LaSan first', groups[0] === lasanGroup && groups.length === P.db.tenants.length + 1 && !!lasanGroup && lasanGroup.children.length === 11 && [...lasanGroup.children].every((o) => o.value.startsWith('u4_')));
 
 console.log('LaSan merges into data a browser already saved');
 const saved = JSON.parse(JSON.stringify(P.db));

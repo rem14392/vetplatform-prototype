@@ -24,16 +24,29 @@
   const isCurrent = (n) => { const cur = '#/' + parse().app + '/' + parse().parts.join('/'); return cur === n.href || cur.startsWith(n.href + '/'); };
 
   // ---- demo bar: switch app, persona, tenant and language -----------------
+  const PLATFORM_GROUP = '_platform';
+  const groupOf = (u) => { const m = (u.memberships || [])[0]; return !m || m.type === 'PLATFORM' ? PLATFORM_GROUP : m.tenantId; };
+  P.personOptions = (users, selected, label) => {
+    // prospect demos first, so the company being shown is at the top
+    const tenants = [...(P.db.tenants || [])].sort((x, y) => !!y.demoNotice - !!x.demoNotice);
+    const groups = new Map(tenants.map((t) => [t.id, []]));
+    groups.set(PLATFORM_GROUP, []);
+    for (const u of users) (groups.get(groupOf(u)) || groups.get(PLATFORM_GROUP)).push(u);
+    const option = (u) => h('option', { value: u.id, selected: u.id === selected }, label(u));
+    const title = (id) => (id === PLATFORM_GROUP ? P.t('demo.platform') : (P.db.tenants.find((t) => t.id === id) || {}).name);
+    return [...groups].filter(([, list]) => list.length).map(([id, list]) => h('optgroup', { label: title(id) }, list.map(option)));
+  };
+  const roleNames = (u) => { const m = (u.memberships || [])[0]; return m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : ''; };
   function demoBar() {
     const me = P.me();
     const tenants = (me.memberships || []).map((m) => (P.db.tenants || []).find((t) => t.id === m.tenantId)).filter(Boolean);
     const sel = (label, value, options, onchange) => h('label', { class: 'demo-ctl' }, h('span', null, label), h('select', { onchange: (e) => onchange(e.target.value) }, options.map((o) => h('option', { value: o.value, selected: o.value === value }, o.label))));
-    const users = (P.db.users || []).map((u) => { const m = u.memberships[0]; return { value: u.id, label: u.name + ' (' + (m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : '') + ')' }; });
     return h('div', { class: 'demo-inner' },
       h('strong', { class: 'demo-title' }, P.t('demo.title')),
       P.tenant().demoNotice ? h('span', { class: 'demo-notice', role: 'note' }, P.L(P.tenant().demoNotice)) : null,
       sel(P.t('demo.app'), P.session.app, APPS.map((a) => ({ value: a, label: P.t('app.' + a) })), P.auth.switchApp),
-      sel(P.t('demo.persona'), P.session.userId, users, P.auth.switchUser),
+      h('label', { class: 'demo-ctl' }, h('span', null, P.t('demo.persona')), h('select', { onchange: (e) => P.auth.switchUser(e.target.value) },
+        P.personOptions(P.db.users || [], P.session.userId, (u) => u.name + ' (' + roleNames(u) + ')'))),
       tenants.length > 1 ? sel(P.t('demo.tenant'), P.session.tenantId, tenants.map((t) => ({ value: t.id, label: t.name })), P.auth.switchTenant) : null,
       h('div', { class: 'seg', role: 'group', 'aria-label': P.t('demo.language') }, P.i18n.locales.map((l) => h('button', { type: 'button', class: l === P.locale ? 'on' : '', onclick: () => { localStorage.setItem('vp.localePinned', '1'); P.i18n.set(l); } }, l === 'vi' ? 'Tiếng Việt' : 'English'))),
       h('label', { class: 'demo-ctl chk' }, h('input', { type: 'checkbox', checked: !!P.session.offline, onchange: (e) => P.auth.setOffline(e.target.checked) }), P.t('demo.offline')),

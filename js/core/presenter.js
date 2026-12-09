@@ -90,7 +90,7 @@
           h('div', { class: 'si-people', role: 'radiogroup', 'aria-label': P.t('demo.persona') }, featured.map((u) => h('button', { type: 'button', role: 'radio', 'aria-checked': u.id === picked.id ? 'true' : 'false', class: 'si-person' + (u.id === picked.id ? ' on' : ''), onclick: () => pick(u.id) },
             UI.avatar(u.name), h('span', null, h('strong', null, u.name), h('small', null, roleOf(u)))))),
           h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.others')),
-            h('select', { class: 'inp', onchange: (e) => pick(e.target.value) }, users.map((u) => h('option', { value: u.id, selected: u.id === picked.id }, u.name + ' — ' + roleOf(u))))),
+            h('select', { class: 'inp', onchange: (e) => pick(e.target.value) }, P.personOptions(users, picked.id, (u) => u.name + ' — ' + roleOf(u)))),
           h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.email')), h('input', { class: 'inp', type: 'email', value: picked.email || '', readonly: true, autocomplete: 'off' })),
           isDealer ? null : h('div', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.openIn')),
             h('div', { class: 'si-apps', role: 'radiogroup', 'aria-label': P.t('si.openIn') }, P.scope.apps().map((a) => h('button', { type: 'button', role: 'radio', 'aria-checked': a === app ? 'true' : 'false', class: 'si-app' + (a === app ? ' on' : ''), onclick: () => { P.vsSet('si.app', a); P.render(); } }, P.icon(a === 'portal' ? 'layout' : a === 'mobile' ? 'phone' : 'factory'), P.t('app.' + a))))),

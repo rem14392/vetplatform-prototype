@@ -5,6 +5,7 @@ window.P.i18n.add({
   'demo.app': ['Ứng dụng', 'App'],
   'demo.persona': ['Đăng nhập với', 'Signed in as'],
   'demo.tenant': ['Doanh nghiệp', 'Tenant'],
+  'demo.platform': ['Nền tảng', 'Platform'],
   'demo.language': ['Ngôn ngữ', 'Language'],
   'demo.offline': ['Mất kết nối', 'Offline'],
   'demo.offlineOn': ['Ngoại tuyến', 'Offline'],
