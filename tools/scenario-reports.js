@@ -75,6 +75,8 @@ for (const locale of ['vi', 'en']) { P.locale = locale; check('all dashboards re
 for (const range of RANGES) { P.vsSet('rep.filter', { range, territoryId: 'tr_mk', legalEntityId: 'le1' }); check('all dashboards render with filters (' + range + ')', keys.every(renders)); }
 P.vsSet('rep.filter', undefined);
 as('u_owner2', 't2');
+// the empty-tenant checks need t2 without the mirrored sample rows
+for (const name of Object.keys(P.db).filter((k) => Array.isArray(P.db[k]))) P.db[name] = P.db[name].filter((r) => !String(r.id || '').startsWith('mx2_'));
 check('tenant t2 has almost no data', P.all('inventoryLots').length === 0 && P.all('customerInvoices').length === 0);
 check('all dashboards render for tenant t2', keys.every(renders));
 check('all dashboard routes render for tenant t2', ['reports', 'reports/kpi-definitions'].concat(keys.map(P.reports.path)).every(routed));

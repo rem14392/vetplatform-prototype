@@ -160,6 +160,7 @@ window.P.i18n.add({
   'role.PROCUREMENT_OFFICER': ['Nhân viên mua hàng', 'Procurement officer'],
   'role.PROCUREMENT_MANAGER': ['Trưởng phòng mua hàng', 'Procurement manager'],
   'role.WAREHOUSE_OPERATOR': ['Thủ kho', 'Warehouse operator'],
+  'role.DRIVER': ['Tài xế giao hàng', 'Delivery driver'],
   'role.WAREHOUSE_MANAGER': ['Quản lý kho', 'Warehouse manager'],
   'role.PRODUCTION_PLANNER': ['Kế hoạch sản xuất', 'Production planner'],
   'role.PRODUCTION_OPERATOR': ['Công nhân sản xuất', 'Production operator'],

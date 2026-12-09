@@ -2,7 +2,7 @@
   const UI = P.ui, h = P.h;
   const APPS = ['portal', 'mobile', 'factory', 'dealer', 'store'];
   const DEALER_APPS = ['dealer', 'store'];
-  const SECTIONS = ['home', 'dnm', 'crp', 'sales', 'supply', 'mfg', 'quality', 'fin', 'people', 'admin'];
+  const SECTIONS = ['home', 'dnm', 'crp', 'sales', 'logistics', 'supply', 'mfg', 'quality', 'fin', 'people', 'admin'];
   const bootHooks = [];
   P.onBoot = (fn) => bootHooks.push(fn);
   P.apps = APPS;
@@ -70,7 +70,7 @@
   function unread() { return P.where('notifications', (n) => n.userId === P.session.userId && !n.read).length; }
 
   // ---- layouts ------------------------------------------------------------
-  const SECTION_ICON = { dnm: 'store', crp: 'heart', sales: 'cart', supply: 'box', mfg: 'factory', quality: 'flask', fin: 'wallet', people: 'users', admin: 'sliders' };
+  const SECTION_ICON = { dnm: 'store', crp: 'heart', sales: 'cart', logistics: 'truck', supply: 'box', mfg: 'factory', quality: 'flask', fin: 'wallet', people: 'users', admin: 'sliders' };
   const ITEM_ICON = { continuity: 'shield', assistant: 'sparkles', '': 'layout', approvals: 'check', notifications: 'bell', reports: 'chart', 'dealer-map': 'map' };
   const itemIcon = (n) => { const k = n.href.replace(/^#\/portal\/?/, ''); return ITEM_ICON[k] || (n.section === 'home' && k.startsWith('reports') ? 'chart' : null); };
   const TAB_ICON = { mobile: ['home', 'store', 'cart', 'check', 'more'], factory: ['scan', 'box', 'send', 'cart', 'list', 'factory', 'flask', 'sliders'], store: ['home', 'cart', 'box', 'wallet', 'users', 'chart'] };

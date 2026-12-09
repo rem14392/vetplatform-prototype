@@ -17,7 +17,7 @@ Opening `index.html` directly also works. Avoid `python -m http.server`: browser
 
 The dark bar at the top belongs to the prototype, not the product. Use it to switch:
 
-- **App:** management portal, sales mobile app, warehouse and factory app, dealer portal, Store app for dealer shops.
+- **App:** management portal, sales mobile app, warehouse, factory and driver app, dealer portal, Store app for dealer shops.
 - **Signed in as:** one of the sample people; what you see and can do follows their role.
 - **Tenant:** shown when the person belongs to more than one organization (the independent agent).
 - **Language:** Vietnamese or English.
@@ -49,6 +49,8 @@ One code base serves every business in feed and veterinary medicines (ADR 0003).
 | LaSan Group (demo) | Feed additives, aquaculture environment products | Aquaculture, plus babylonia and marine fish | Nguyễn Hải Đăng (owner), Đặng Quốc Việt (area manager), Trần Gia Huy and four others (sales), KS. Mai Thành Đạt (technical support) |
 
 LaSan Group also has dealer portal data: sign in as Võ Văn Bảy (owner) or Nguyễn Thị Mai (staff) of Thủy Sản Ba Tri Thịnh, or Lý Thị Út of Đại lý Tôm Hòa Bình, to see orders, deliveries, invoices, loyalty points, announcements and a technical support case.
+
+Every company has data on every screen. An Khang holds the hand-made sample records; for areas where Phú Điền, Sao Biển or LaSan have none of their own, `js/data/seed-mirror.js` copies An Khang's records at load time, renamed to that company's own products, dealers and people, and adds sample staff for the roles they lack (finance, warehouse, QA and so on).
 
 LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
@@ -142,6 +144,15 @@ As the planner, release a production order against an approved formula. As an op
 5. Stock and Reports: lots and expiry by product, takings, margin and revenue by brand. The shop sells several brands, and its farmers stay with the shop.
 6. Nguyễn Thị Mai (staff) can sell and collect but does not see Reports.
 
+**Deliveries on the map, drivers and carriers**
+
+1. As Nguyễn Hải Đăng (LaSan) or Trần Minh Khang (An Khang), open Logistics › Delivery map. Trucks move along their routes with the next stop and arrival time; switch to "Fast simulation ×60" to watch them drive. Pick a truck to see its stops; "Whole country" also shows parcels with carriers at their latest hub.
+2. Logistics › Carriers: Viettel Post, VNPost, GHN, GHTK, J&T and Ahamove. Connect one in sandbox, compare fees for a waiting delivery and create a waybill. The status table shows how each carrier's codes map to one platform status.
+3. Open a waybill and press "Receive carrier update" to play the carrier's webhooks: pickup dispatches the delivery through the stock ledger, and delivery confirms it with proof.
+4. On a delivery in planning, "Put on a trip" picks a driver and vehicle; cold-chain goods need a refrigerated truck.
+5. Sign in as Phạm Văn Tài (LaSan driver) or Trần Văn Bình (An Khang driver) and open the warehouse, factory and driver app › My trip: stops in order, directions, the dealer contact on record, "Delivered" or "Could not deliver". The app shows when location is being shared; it is shared only while a trip runs.
+6. Sign in as Lý Thị Út (Đại lý Tôm Hòa Bình) and open her latest order: the truck coming to her, with arrival time. She sees only her own drop-off, never the other dealers on the route.
+
 **Recall**
 
 As QA, open Traceability, pick lot TP2609-011 and see where it came from and which dealers received it. Start a recall and approve it: affected lots are blocked and the dealers see a notice in their portal.
@@ -170,6 +181,8 @@ node tools/scenario-reports.js      dashboards
 node tools/scenario-apps.js         sales mobile and dealer portal
 node tools/scenario-factory.js      warehouse and factory app
 node tools/scenario-store.js        Store app and the LaSan dealer portal
+node tools/scenario-fleet.js        drivers, trips, delivery map, carrier waybills
+node tools/audit-empty.js           lists screens that open with no data, per company
 node tools/scenario-lasan.js        LaSan demo tenant
 ```
 

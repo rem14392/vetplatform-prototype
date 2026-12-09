@@ -3,6 +3,7 @@
   const seeds = {};
   const globals = new Set();
   const packs = new Set();
+  const afterSeed = [];
   const subscribers = {};
   let saveTimer = null;
 
@@ -31,6 +32,8 @@
       if (opts && opts.global) globals.add(name);
     },
     isGlobal: (name) => globals.has(name),
+    // runs after seeding, on fresh and saved data alike
+    afterSeed: (fn) => afterSeed.push(fn),
     init() {
       const raw = localStorage.getItem(KEY);
       if (raw) {
@@ -45,6 +48,7 @@
         for (const src of sources) addSeedRows(name, src.rows, saved, saved && !applied[src.pack]);
       }
       for (const pack of packs) applied[pack] = true;
+      for (const fn of afterSeed) fn();
       P.db._seq = P.db._seq || {};
       P.store.save();
     },

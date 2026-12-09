@@ -16,7 +16,7 @@ const before = C.tenantIndex();
 check('index is revenue weighted and between 0 and 100', before.score > 0 && before.score < 100 && before.atStake + before.protectedRevenue === before.revenue);
 const tam = C.personImpact('u_s1');
 check('departure simulation lists the six primary dealers', tam.rows.length === 6 && tam.atStake > 0 && tam.noBackup >= 4);
-check('simulation changes no data', P.find('employees', (e) => e.userId === 'u_s1').status === 'ACTIVE' && P.all('offboardingCases').length === 0);
+check('simulation changes no data', P.find('employees', (e) => e.userId === 'u_s1').status === 'ACTIVE' && P.where('offboardingCases', (c) => c.userId === 'u_s1').length === 0);
 check('people are ranked by revenue that could be lost', C.salespeople()[0].userId === 'u_s1');
 
 console.log('Fixing a gap moves the numbers');

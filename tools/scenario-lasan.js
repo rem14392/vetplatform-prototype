@@ -7,7 +7,7 @@ const render = (hash) => { const before = P.renderErrors || 0; location.hash = h
 
 console.log('LaSan demo tenant');
 as('u4_owner', 't4');
-const products = P.all('products');
+const products = P.all('products').filter((p) => p.type === 'FINISHED');
 check('fifteen products, each in an enabled class', products.length === 15 && products.every((p) => P.industry.classes().includes(p.productClass)));
 const index = P.svc.continuity.tenantIndex();
 check('index covers the fifteen LaSan dealers only', index.rows.length === 15 && index.rows.every((x) => x.dealer.tenantId === 't4') && index.score > 0 && index.score < 100);
@@ -19,18 +19,18 @@ check('the demo notice is shown in both languages', !!(P.db.tenants.find((t) => 
 check('other tenants see no LaSan data', P.all('dealerAccounts').every((d) => d.tenantId === 't1') && !P.all('products').some((p) => p.id.startsWith('p4_')));
 const groups = P.personOptions(P.db.users, 'u_owner', (u) => u.name);
 const lasanGroup = groups.find((g) => g.getAttribute('label') === 'LaSan Group');
-check('the person picker groups people by company, LaSan first', groups[0] === lasanGroup && groups.length === P.db.tenants.length + 1 && !!lasanGroup && lasanGroup.children.length === P.db.users.filter((u) => u.memberships[0].tenantId === 't4').length && [...lasanGroup.children].every((o) => o.value.startsWith('u4_')));
+check('the person picker groups people by company, LaSan first', groups[0] === lasanGroup && groups.length === P.db.tenants.length + 1 && !!lasanGroup && lasanGroup.children.length === P.db.users.filter((u) => u.memberships[0].tenantId === 't4').length && [...lasanGroup.children].every((o) => /^(u4_|mx4_)/.test(o.value)));
 
 console.log('LaSan merges into data a browser already saved');
 const saved = JSON.parse(JSON.stringify(P.db));
 for (const name of Object.keys(saved)) if (Array.isArray(saved[name])) saved[name] = saved[name].filter((r) => r.tenantId !== 't4' && r.id !== 't4');
 win.localStorage.setItem('vp.db.v3', JSON.stringify(saved));
-const dealersBefore = saved.dealerAccounts.length;
 P.store.init();
-check('LaSan appears without a reset', P.db.tenants.some((t) => t.id === 't4') && P.db.dealerAccounts.length === dealersBefore + 15);
+const lasanDealers = () => P.db.dealerAccounts.filter((d) => d.id.startsWith('l4d')).length;
+check('LaSan appears without a reset', P.db.tenants.some((t) => t.id === 't4') && lasanDealers() === 15);
 win.localStorage.setItem('vp.db.v3', JSON.stringify(P.db));
 P.store.init();
-check('loading again adds nothing twice', P.db.dealerAccounts.length === dealersBefore + 15);
+check('loading again adds nothing twice', lasanDealers() === 15 && P.db.dealerAccounts.length === new Set(P.db.dealerAccounts.map((d) => d.id)).size);
 const names = (t) => P.signInPeople(t).map((u) => u.name);
 check('the sign-in screen features LaSan people when LaSan is shown', ['Nguyễn Hải Đăng', 'Trần Gia Huy', 'Võ Văn Bảy'].every((n) => names('t4').includes(n)) && P.signInPeople('t4').every((u) => u.memberships[0].tenantId === 't4'));
 check('An Khang keeps its own featured people', ['Trần Minh Khang', 'Nguyễn Văn Tâm', 'Châu Văn Lợi'].every((n) => names('t1').includes(n)) && !names('t1').includes('Nguyễn Hải Đăng'));

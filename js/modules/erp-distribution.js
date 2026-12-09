@@ -189,7 +189,7 @@
   const tempField = () => ({ name: 'temperature', type: 'number', required: true, step: '0.1' });
 
   P.entity({
-    key: 'delivery', collection: 'deliveries', path: 'deliveries', nav: { section: 'sales', order: 6 }, subtitle: 'dl.sub', create: false,
+    key: 'delivery', collection: 'deliveries', path: 'deliveries', nav: { section: 'logistics', order: 1.5 }, subtitle: 'dl.sub', create: false,
     perm: { read: 'delivery.read', update: 'delivery.create' },
     title: (r) => r.no, sub: (r) => P.labelOf('dealerAccounts', r.dealerAccountId), scope: seesDealer, statusField: 'status', initial: 'PLANNED', states: ['PLANNED', 'PICKING', 'DISPATCHED', 'DELIVERED'],
     editable: (r) => OPEN.includes(r.status), rowClass: (r) => (r.excursion || r.status === 'FAILED' ? 'row-bad' : ''),
@@ -266,7 +266,7 @@
       ],
     });
   }
-  P.page({ path: 'delivery-board', perm: 'delivery.read', render: boardPage, nav: { section: 'sales', order: 7, label: 'dl.board' } });
+  P.page({ path: 'delivery-board', perm: 'delivery.read', render: boardPage, nav: { section: 'logistics', order: 1.6, label: 'dl.board' } });
 
   // ---- sample data: one ambient delivery being picked, one cold-chain delivery on the road
   const S = P.store.seed, D = P.days;

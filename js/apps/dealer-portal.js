@@ -361,6 +361,7 @@
     return UI.section([d.no + ' ', UI.badge(d.status)], [
       DELIVERY_STEPS.includes(d.status) ? UI.stepper(DELIVERY_STEPS, d.status) : null,
       UI.kv([[P.t('dp.planned'), P.fmt.date(d.plannedDate)], [P.t('dp.shipped'), P.fmt.date(d.shippedAt)], [P.t('dp.delivered'), P.fmt.date(d.deliveredAt)], [P.t('dp.carrier'), d.carrier], [P.t('dp.vehicle'), d.vehicleNo], [P.t('dp.driver'), d.driverName], d.coldChain ? [P.t('dp.coldChain'), UI.yesno(true)] : null]),
+      P.fleet && d.status === 'DISPATCHED' ? P.fleet.trackingView(d, true) : null,
       table('dl:' + d.id, d.lines, deliveryLineCols(), { pageSize: 50 }),
       UI.note([h('strong', null, P.t('dp.pod') + ': '), pod ? P.t('dp.podText', { by: pod.receivedBy || '', date: P.fmt.date(pod.at) }) + (pod.note ? ' — ' + pod.note : '') : P.t('dp.noPod')], pod ? 'good' : 'info'),
     ]);

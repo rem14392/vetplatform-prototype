@@ -25,6 +25,7 @@
   const ARCHIPELAGOS = [{ key: 'map.hs', at: [112.0, 16.5], dots: [[0, 0], [0.4, 0.25], [-0.35, 0.3], [0.2, -0.35], [0.65, -0.1]] }, { key: 'map.ts', at: [114.2, 9.9], dots: [[0, 0], [0.5, 0.5], [-0.4, 0.7], [0.8, -0.4], [-0.6, -0.5], [0.3, 1.1]] }];
   const CITIES = [['Hà Nội', 105.85, 21.03], ['Đà Nẵng', 108.2, 16.05], ['TP. Hồ Chí Minh', 106.66, 10.76], ['Cần Thơ', 105.78, 10.03], ['Buôn Ma Thuột', 108.04, 12.67]];
   const PLANT = [106.5, 10.85];
+  P.geo = { OUTLINE, CITIES };
   const VIEWS = { south: { lng: [103.6, 109.7], lat: [8.3, 13.3] }, all: { lng: [101.8, 115.4], lat: [8.2, 23.6] } };
 
   const level = (score) => (score >= 75 ? 'good' : score >= 50 ? 'warn' : 'bad');

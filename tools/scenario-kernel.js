@@ -56,7 +56,7 @@ as('u_owner');
 const t1Dealers = P.all('dealerAccounts').map((d) => d.id);
 check('t1 users never see the aquaculture tenant dealers', t1Dealers.length > 0 && !t1Dealers.some((id) => id.startsWith('a3d')) && P.get('dealerAccounts', 'a3d1') === undefined && !P.all('products').some((p) => p.id.startsWith('p3_')));
 as('u3_owner', 't3');
-check('the aquaculture tenant sees only its own dealers and products', P.all('dealerAccounts').length === 11 && P.all('dealerAccounts').every((d) => d.id.startsWith('a3d')) && P.all('products').every((p) => p.id.startsWith('p3_')));
+check('the aquaculture tenant sees only its own dealers and products', P.all('dealerAccounts').filter((d) => d.id.startsWith('a3d')).length === 11 && P.all('dealerAccounts').concat(P.all('products')).every((r) => r.tenantId === 't3' && /^(a3d|p3_|mx3_)/.test(r.id)));
 as('u_admin');
 
 const textOf = (n) => (!n ? '' : n.nodeType === 3 ? String(n.text) : (n.children || []).map(textOf).join(' '));
