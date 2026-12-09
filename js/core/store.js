@@ -2,6 +2,7 @@
   const KEY = 'vp.db.v3';
   const seeds = {};
   const globals = new Set();
+  const packs = new Set();
   const subscribers = {};
   let saveTimer = null;
 
@@ -22,9 +23,11 @@
 
   P.store = {
     // rows: array or function returning array; seeding the same collection twice appends.
-    // pack rows are also merged into saved data, so a demo pack appears without a reset
+    // pack rows are merged into saved data; a new pack tag also refreshes its rows already saved
     seed(name, rows, opts) {
-      (seeds[name] = seeds[name] || []).push({ rows, pack: !!(opts && opts.pack) });
+      const pack = opts && opts.pack ? String(opts.pack) : null;
+      (seeds[name] = seeds[name] || []).push({ rows, pack });
+      if (pack) packs.add(pack);
       if (opts && opts.global) globals.add(name);
     },
     isGlobal: (name) => globals.has(name),
@@ -34,12 +37,14 @@
         try { P.db = JSON.parse(raw); } catch (e) { P.db = {}; }
       }
       const fresh = !raw;
+      const applied = (P.db._packs = P.db._packs || {});
       for (const name in seeds) {
         const saved = !fresh && P.db[name];
         if (!saved) P.db[name] = [];
         const sources = saved ? seeds[name].filter((src) => src.pack) : seeds[name];
-        for (const src of sources) addSeedRows(name, src.rows, saved);
+        for (const src of sources) addSeedRows(name, src.rows, saved, saved && !applied[src.pack]);
       }
+      for (const pack of packs) applied[pack] = true;
       P.db._seq = P.db._seq || {};
       P.store.save();
     },
@@ -57,14 +62,19 @@
     },
   };
 
-  function addSeedRows(name, rows, skipExisting) {
-    const have = skipExisting ? new Set(P.db[name].map((r) => r.id)) : null;
+  function prepare(name, r) {
+    if (!globals.has(name) && !r.tenantId) r.tenantId = 't1';
+    if (!r.createdAt) r.createdAt = P.now();
+    if (r.rev == null) r.rev = 1;
+    return r;
+  }
+  function addSeedRows(name, rows, keepSaved, refresh) {
+    const list = P.db[name];
+    const at = keepSaved ? new Map(list.map((r, i) => [r.id, i])) : null;
     for (const r of typeof rows === 'function' ? rows() : rows) {
-      if (have && have.has(r.id)) continue;
-      if (!globals.has(name) && !r.tenantId) r.tenantId = 't1';
-      if (!r.createdAt) r.createdAt = P.now();
-      if (r.rev == null) r.rev = 1;
-      P.db[name].push(r);
+      const i = at ? at.get(r.id) : undefined;
+      if (i === undefined) list.push(prepare(name, r));
+      else if (refresh) list[i] = prepare(name, r);
     }
   }
 

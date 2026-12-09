@@ -19,7 +19,7 @@ check('the demo notice is shown in both languages', !!(P.db.tenants.find((t) => 
 check('other tenants see no LaSan data', P.all('dealerAccounts').every((d) => d.tenantId === 't1') && !P.all('products').some((p) => p.id.startsWith('p4_')));
 const groups = P.personOptions(P.db.users, 'u_owner', (u) => u.name);
 const lasanGroup = groups.find((g) => g.getAttribute('label') === 'LaSan Group');
-check('the person picker groups people by company, LaSan first', groups[0] === lasanGroup && groups.length === P.db.tenants.length + 1 && !!lasanGroup && lasanGroup.children.length === 11 && [...lasanGroup.children].every((o) => o.value.startsWith('u4_')));
+check('the person picker groups people by company, LaSan first', groups[0] === lasanGroup && groups.length === P.db.tenants.length + 1 && !!lasanGroup && lasanGroup.children.length === P.db.users.filter((u) => u.memberships[0].tenantId === 't4').length && [...lasanGroup.children].every((o) => o.value.startsWith('u4_')));
 
 console.log('LaSan merges into data a browser already saved');
 const saved = JSON.parse(JSON.stringify(P.db));
@@ -31,6 +31,18 @@ check('LaSan appears without a reset', P.db.tenants.some((t) => t.id === 't4') &
 win.localStorage.setItem('vp.db.v3', JSON.stringify(P.db));
 P.store.init();
 check('loading again adds nothing twice', P.db.dealerAccounts.length === dealersBefore + 15);
+
+console.log('A changed demo pack refreshes what a browser saved');
+const stale = JSON.parse(JSON.stringify(P.db));
+stale.users.find((u) => u.id === 'u4_owner').name = 'Lâm Hoài Nam';
+delete stale._packs;
+win.localStorage.setItem('vp.db.v3', JSON.stringify(stale));
+P.store.init();
+check('the owner shows the current name without a reset', P.user('u4_owner').name === 'Nguyễn Hải Đăng');
+P.user('u4_owner').name = 'Edited in this browser';
+win.localStorage.setItem('vp.db.v3', JSON.stringify(P.db));
+P.store.init();
+check('a pack already applied leaves saved rows alone', P.user('u4_owner').name === 'Edited in this browser');
 
 console.log(failed ? '\n' + failed + ' FAILED' : '\nall scenarios passed');
 process.exit(failed ? 1 : 0);

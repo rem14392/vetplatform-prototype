@@ -1,10 +1,12 @@
 (function (P) {
   const UI = P.ui, h = P.h;
-  const APPS = ['portal', 'mobile', 'factory', 'dealer'];
+  const APPS = ['portal', 'mobile', 'factory', 'dealer', 'store'];
+  const DEALER_APPS = ['dealer', 'store'];
   const SECTIONS = ['home', 'dnm', 'crp', 'sales', 'supply', 'mfg', 'quality', 'fin', 'people', 'admin'];
   const bootHooks = [];
   P.onBoot = (fn) => bootHooks.push(fn);
   P.apps = APPS;
+  P.dealerApps = DEALER_APPS;
 
   function parse() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -41,9 +43,13 @@
     const me = P.me();
     const tenants = (me.memberships || []).map((m) => (P.db.tenants || []).find((t) => t.id === m.tenantId)).filter(Boolean);
     const sel = (label, value, options, onchange) => h('label', { class: 'demo-ctl' }, h('span', null, label), h('select', { onchange: (e) => onchange(e.target.value) }, options.map((o) => h('option', { value: o.value, selected: o.value === value }, o.label))));
-    return h('div', { class: 'demo-inner' },
+    const open = P.vs('demo.open', false);
+    const toggle = () => { P.vsSet('demo.open', !open); P.render(); };
+    return h('div', { class: 'demo-inner' + (open ? ' open' : '') },
       h('strong', { class: 'demo-title' }, P.t('demo.title')),
       P.tenant().demoNotice ? h('span', { class: 'demo-notice', role: 'note' }, P.L(P.tenant().demoNotice)) : null,
+      h('button', { type: 'button', class: 'demo-more', 'aria-expanded': open ? 'true' : 'false', 'aria-controls': 'demo-ctls', onclick: toggle }, P.icon(open ? 'close' : 'sliders'), P.t(open ? 'demo.less' : 'demo.more')),
+      h('div', { class: 'demo-ctls', id: 'demo-ctls' },
       sel(P.t('demo.app'), P.session.app, APPS.map((a) => ({ value: a, label: P.t('app.' + a) })), P.auth.switchApp),
       h('label', { class: 'demo-ctl' }, h('span', null, P.t('demo.persona')), h('select', { onchange: (e) => P.auth.switchUser(e.target.value) },
         P.personOptions(P.db.users || [], P.session.userId, (u) => u.name + ' (' + roleNames(u) + ')'))),
@@ -53,7 +59,7 @@
       sel(P.t('pr.scope'), P.scope.core() ? 'core' : 'all', ['all', 'core'].map((v) => ({ value: v, label: P.t('pr.scope.' + v) })), P.scope.set),
       h('button', { type: 'button', class: 'demo-btn', onclick: P.feedback.review }, P.icon('message'), P.t('fb.listBtn', { n: P.feedback.all().length })),
       h('button', { type: 'button', class: 'demo-btn' + (P.presenter.on() ? ' on' : ''), title: P.t('pr.hint'), 'aria-pressed': P.presenter.on() ? 'true' : 'false', onclick: P.presenter.toggle }, P.icon('play'), P.t('pr.mode')),
-      h('button', { type: 'button', class: 'demo-reset', onclick: () => UI.confirm({ text: P.t('demo.resetConfirm'), danger: true, onYes: P.store.reset }) }, P.t('demo.reset')));
+      h('button', { type: 'button', class: 'demo-reset', onclick: () => UI.confirm({ text: P.t('demo.resetConfirm'), danger: true, onYes: P.store.reset }) }, P.t('demo.reset'))));
   }
   const themeButton = () => {
     const dark = P.theme.get() === 'dark';
@@ -67,8 +73,8 @@
   const SECTION_ICON = { dnm: 'store', crp: 'heart', sales: 'cart', supply: 'box', mfg: 'factory', quality: 'flask', fin: 'wallet', people: 'users', admin: 'sliders' };
   const ITEM_ICON = { continuity: 'shield', assistant: 'sparkles', '': 'layout', approvals: 'check', notifications: 'bell', reports: 'chart', 'dealer-map': 'map' };
   const itemIcon = (n) => { const k = n.href.replace(/^#\/portal\/?/, ''); return ITEM_ICON[k] || (n.section === 'home' && k.startsWith('reports') ? 'chart' : null); };
-  const TAB_ICON = { mobile: ['home', 'store', 'cart', 'check', 'more'], factory: ['scan', 'box', 'send', 'cart', 'list', 'factory', 'flask', 'sliders'] };
-  const tabIcon = (app, n) => { const paths = { mobile: ['', 'dealers', 'orders', 'tasks', 'more'], factory: ['', 'receive', 'transfer', 'pick', 'count', 'production', 'qc', 'equipment'] }[app] || []; const i = paths.indexOf(n.href.split('/')[2] || ''); return i >= 0 ? TAB_ICON[app][i] : 'layout'; };
+  const TAB_ICON = { mobile: ['home', 'store', 'cart', 'check', 'more'], factory: ['scan', 'box', 'send', 'cart', 'list', 'factory', 'flask', 'sliders'], store: ['home', 'cart', 'box', 'wallet', 'users', 'chart'] };
+  const tabIcon = (app, n) => { const paths = { mobile: ['', 'dealers', 'orders', 'tasks', 'more'], factory: ['', 'receive', 'transfer', 'pick', 'count', 'production', 'qc', 'equipment'], store: ['', 'sell', 'stock', 'credit', 'farmers', 'reports'] }[app] || []; const i = paths.indexOf(n.href.split('/')[2] || ''); return i >= 0 ? TAB_ICON[app][i] : 'layout'; };
 
   function navLink(n) {
     const icon = itemIcon(n);
@@ -129,7 +135,7 @@
     return h('div', { class: 'stage' },
       h('div', { class: 'device ' + (phone ? 'phone' : 'tablet') },
         h('div', { class: 'device-status', 'aria-hidden': 'true' }, h('span', null, clock()), phone ? h('span', { class: 'notch' }) : null, h('span', { class: 'status-icons' }, P.icon('signal'), P.session.offline ? null : P.icon('wifi'), P.icon('battery'))),
-        h('div', { class: 'device-top' }, h('span', { class: 'device-brand' }, P.brandMark('brand-mark-sm'), P.tenant().name || ''), P.session.offline ? h('span', { class: 'tag tag-warn' }, P.t('demo.offlineOn')) : h('span', { class: 'device-user' }, UI.avatar(P.me().name, 'avatar-sm'))),
+        h('div', { class: 'device-top' }, h('span', { class: 'device-brand' }, P.brandMark('brand-mark-sm'), app === 'store' && P.shop && P.shop() ? P.shop().name : P.tenant().name || ''), h('span', { class: 'device-right' }, h('span', { class: 'device-fb' }, P.feedback.button()), P.session.offline ? h('span', { class: 'tag tag-warn' }, P.t('demo.offlineOn')) : h('span', { class: 'device-user' }, UI.avatar(P.me().name, 'avatar-sm')))),
         h('main', { id: 'content', class: 'device-body' }, content),
         h('nav', { class: 'device-tabs', 'aria-label': P.t('c.navigation') }, tabs.map((n) => h('a', { href: n.href, class: on(n) ? 'on' : '', 'aria-current': on(n) ? 'page' : null }, P.icon(tabIcon(app, n)), h('span', null, navLabel(n))))),
         phone ? h('div', { class: 'home-bar', 'aria-hidden': 'true' }) : null),
@@ -144,7 +150,7 @@
       h('header', { class: 'dealer-head' },
         h('div', { class: 'dealer-brand' }, P.brandMark(), h('div', null, h('strong', null, P.tenant().name || ''), h('div', { class: 'brand-sub' }, P.t('app.dealer')))),
         h('nav', { 'aria-label': P.t('c.navigation') }, items.map((n) => h('a', { href: n.href, class: isCurrent(n) || (n.home && !parse().parts.length) ? 'on' : '', 'aria-current': isCurrent(n) ? 'page' : null }, navLabel(n)))),
-        h('div', { class: 'dealer-who' }, UI.avatar(P.me().name), h('span', null, h('strong', null, dealer ? dealer.name : ''), h('small', { class: 'muted' }, P.me().name)), P.feedback.button(), themeButton(), signOutButton())),
+        h('div', { class: 'dealer-who' }, P.shop && P.shop() && P.can('store.read') ? h('a', { class: 'btn btn-ghost', href: '#/store' }, P.icon('store'), P.t('app.store')) : null, UI.avatar(P.me().name), h('span', null, h('strong', null, dealer ? dealer.name : ''), h('small', { class: 'muted' }, P.me().name)), P.feedback.button(), themeButton(), signOutButton())),
       h('main', { id: 'content', class: 'dealer-body' }, content));
   }
 
@@ -158,10 +164,11 @@
     if (P.hasPlatformOnly()) return portalLayout(match('portal', ['platform']) ? match('portal', ['platform']).route.render({}) : message(P.t('platform.title'), P.t('platform.noBusiness')));
     if (!P.activeMembership()) return h('div', { class: 'gate' }, h('h1', null, P.t('gate.revokedTitle')), h('p', null, P.t('gate.revokedText', { name: me.name || '', tenant: P.tenant().name || '' })), h('p', { class: 'muted' }, P.t('gate.revokedHint')));
     const type = P.membership().type;
-    if (type === 'DEALER' && app !== 'dealer') return h('div', { class: 'gate' }, h('h1', null, P.t('gate.dealerOnlyTitle')), h('p', null, P.t('gate.dealerOnlyText')), UI.btn(P.t('app.dealer'), () => P.auth.switchApp('dealer'), 'primary'));
-    if (type !== 'DEALER' && app === 'dealer') {
+    if (type === 'DEALER' && !DEALER_APPS.includes(app)) return h('div', { class: 'gate' }, h('h1', null, P.t('gate.dealerOnlyTitle')), h('p', null, P.t('gate.dealerOnlyText')), UI.btn(P.t('app.dealer'), () => P.auth.switchApp('dealer'), 'primary'));
+    if (type !== 'DEALER' && DEALER_APPS.includes(app)) {
       const dealerUser = (P.db.users || []).find((u) => (u.memberships || []).some((x) => x.tenantId === P.session.tenantId && x.type === 'DEALER' && x.status === 'ACTIVE'));
-      return h('div', { class: 'gate gate-info' }, h('h1', null, P.t('gate.notDealerTitle')), h('p', null, P.t('gate.notDealerText')),
+      const store = app === 'store';
+      return h('div', { class: 'gate gate-info' }, h('h1', null, P.t(store ? 'gate.notShopTitle' : 'gate.notDealerTitle')), h('p', null, P.t(store ? 'gate.notShopText' : 'gate.notDealerText')),
         dealerUser ? h('div', null, UI.btn(P.t('gate.openAs', { name: dealerUser.name }), () => P.auth.switchUser(dealerUser.id), 'primary')) : null);
     }
     const m = match(app, parts);

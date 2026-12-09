@@ -17,7 +17,7 @@ Opening `index.html` directly also works. Avoid `python -m http.server`: browser
 
 The dark bar at the top belongs to the prototype, not the product. Use it to switch:
 
-- **App:** management portal, sales mobile app, warehouse and factory app, dealer portal.
+- **App:** management portal, sales mobile app, warehouse and factory app, dealer portal, Store app for dealer shops.
 - **Signed in as:** one of the sample people; what you see and can do follows their role.
 - **Tenant:** shown when the person belongs to more than one organization (the independent agent).
 - **Language:** Vietnamese or English.
@@ -26,6 +26,8 @@ The dark bar at the top belongs to the prototype, not the product. Use it to swi
 - **Scope:** "Keeping customers when people leave" trims the management menu to customer continuity, the dealer network, customer retention and employees, and drops the factory app from the sign-in screen. Every other screen still opens from a link. "Whole platform" shows everything.
 - **Feedback (n):** lists every comment collected so far, exports them to a CSV file for Excel, or clears them.
 - **Reset sample data:** discards every change.
+
+On a phone the bar folds into one row; **Tùy chọn bản mẫu / Prototype options** opens these controls. The sales, factory and Store apps fill the screen instead of showing a device frame, and the sign-in form comes first.
 
 The **Góp ý / Feedback** button in the top bar (beside the phone in the mobile app) lets the customer comment on the screen they are looking at. Each comment records the screen, the sample person and app in use, and a kind (idea, problem, question, like). Comments stay in this browser and survive Reset sample data, so export them before switching computers.
 
@@ -45,6 +47,8 @@ One code base serves every business in feed and veterinary medicines (ADR 0003).
 | Phú Điền Feed | Compound feed, premix, feed additives | Livestock, poultry | Lâm Phú Điền |
 | Sao Biển Aqua | Compound feed (shrimp and fish), feed additives, aquaculture environment products, veterinary drugs | Aquaculture | Huỳnh Thanh Tùng (owner), Trương Mỹ Linh (area manager), Lê Hoàng Phúc, Nguyễn Thị Diễm, Thạch Văn Sang (sales), Đoàn Ngọc Hân (dealer care) |
 | LaSan Group (demo) | Feed additives, aquaculture environment products | Aquaculture, plus babylonia and marine fish | Nguyễn Hải Đăng (owner), Đặng Quốc Việt (area manager), Trần Gia Huy and four others (sales), KS. Mai Thành Đạt (technical support) |
+
+LaSan Group also has dealer portal data: sign in as Võ Văn Bảy (owner) or Nguyễn Thị Mai (staff) of Thủy Sản Ba Tri Thịnh, or Lý Thị Út of Đại lý Tôm Hòa Bình, to see orders, deliveries, invoices, loyalty points, announcements and a technical support case.
 
 LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
@@ -129,6 +133,15 @@ As procurement, issue a purchase order (the disqualified supplier is refused). A
 
 As the planner, release a production order against an approved formula. As an operator in the factory app, dispense by scanning lots and run the batch record step by step; a critical step needs a second person to verify. As QC, test the finished lot. As QA, release it: the producer cannot release their own batch, and an open critical deviation blocks release.
 
+**A dealer shop's counter (Store app, proposed in ADR 0005)**
+
+1. Sign in as Châu Văn Lợi (Thú Y Hòa Bình) or Võ Văn Bảy (Thủy Sản Ba Tri Thịnh) and choose **Cửa hàng / Store** under "Open in", or use the Store button in the dealer portal.
+2. Overview lists what needs attention: an expired lot still on the shelf, lots expiring soon and products running low.
+3. Sell: tap products, pick a farmer and pay by cash, transfer or on credit. The earliest-expiring usable lot is taken first; prescription drugs ask for the prescription number; a credit sale needs a named farmer.
+4. Credit book: who owes what and for how long; collect a repayment. Every sale on credit or repayment is a new line.
+5. Stock and Reports: lots and expiry by product, takings, margin and revenue by brand. The shop sells several brands, and its farmers stay with the shop.
+6. Nguyễn Thị Mai (staff) can sell and collect but does not see Reports.
+
 **Recall**
 
 As QA, open Traceability, pick lot TP2609-011 and see where it came from and which dealers received it. Start a recall and approve it: affected lots are blocked and the dealers see a notice in their portal.
@@ -156,6 +169,8 @@ node tools/scenario-kernel.js       settings, roles, import, localization, traci
 node tools/scenario-reports.js      dashboards
 node tools/scenario-apps.js         sales mobile and dealer portal
 node tools/scenario-factory.js      warehouse and factory app
+node tools/scenario-store.js        Store app and the LaSan dealer portal
+node tools/scenario-lasan.js        LaSan demo tenant
 ```
 
 Each scenario loads only its own modules by default; prefix with `ALL=1` to run it with everything loaded.
@@ -167,7 +182,7 @@ index.html          css/app.css
 js/core/            language, data store, permissions, UI kit, entity engine, shared services, shell
 js/data/            shared dictionary and sample data
 js/modules/         one file per business area (dnm-*, crp-*, erp-*, kernel-*, reports, home)
-js/apps/            sales mobile, warehouse and factory, dealer portal
+js/apps/            sales mobile, warehouse and factory, dealer portal, Store app
 tools/              headless smoke and scenario tests
 DEV-GUIDE.md        how the pieces fit, for anyone extending the prototype
 ```

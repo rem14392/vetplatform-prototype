@@ -2,8 +2,10 @@
 // Company facts, products, compositions, dosages and list prices come from lasangroup.vn; people, dealers, pack sizes and figures are invented.
 (function (P) {
   const S = P.store.seed, D = P.days;
-  const PACK = { pack: true };
-  const G = { global: true, pack: true };
+  // bump the tag when this data changes, so browsers that saved the old rows get the new ones
+  const TAG = 'lasan-2';
+  const PACK = { pack: TAG };
+  const G = { global: true, pack: TAG };
   const L = (vi, en) => ({ vi, en });
   const t4 = (rows) => rows.map((r) => Object.assign({ tenantId: 't4' }, r));
 

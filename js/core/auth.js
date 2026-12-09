@@ -102,7 +102,8 @@
       const active = (u.memberships || []).filter((m) => m.status === 'ACTIVE');
       if (!active.some((m) => m.tenantId === P.session.tenantId)) P.session.tenantId = (active[0] || u.memberships[0] || { tenantId: 't1' }).tenantId;
       const m = P.membership();
-      P.session.app = m && m.type === 'DEALER' ? 'dealer' : P.session.app === 'dealer' ? 'portal' : P.session.app;
+      const dealerApp = P.dealerApps.includes(P.session.app);
+      P.session.app = m && m.type === 'DEALER' ? (dealerApp ? P.session.app : 'dealer') : dealerApp ? 'portal' : P.session.app;
       if (u.locale && !localStorage.getItem('vp.localePinned')) P.locale = u.locale;
       persist();
       location.hash = '#/' + P.session.app;

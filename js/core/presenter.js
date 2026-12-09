@@ -53,7 +53,7 @@
     P.session.signedOut = false;
     P.auth.switchUser(userId);
     const m = P.membership();
-    if (app && m && m.type !== 'DEALER' && app !== P.session.app) P.auth.switchApp(app);
+    if (app && m && app !== P.session.app && (m.type === 'DEALER') === P.dealerApps.includes(app)) P.auth.switchApp(app);
     P.audit('SIGNED_IN', 'user', userId);
   };
 
@@ -62,6 +62,7 @@
     return b.logo ? h('img', { class: 'brand-logo' + (cls ? ' ' + cls : ''), src: b.logo, alt: '' }) : h('div', { class: 'brand-mark' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true' });
   };
 
+  const APP_ICON = { portal: 'layout', mobile: 'phone', factory: 'factory', dealer: 'layout', store: 'store' };
   const FEATURED = ['u_owner', 'u_sd', 'u_am', 'u_s1', 'u_hr', 'u_dealer'];
   const roleOf = (u) => { const m = (u.memberships || [])[0]; return m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : ''; };
 
@@ -70,7 +71,8 @@
     const users = (P.db.users || []).filter((u) => (u.memberships || []).some((m) => m.type !== 'PLATFORM'));
     const picked = P.user(P.vs('si.user', P.session.userId)) || users[0];
     const isDealer = (picked.memberships || []).some((m) => m.type === 'DEALER');
-    const app = P.scope.apps().includes(P.vs('si.app', 'portal')) ? P.vs('si.app', 'portal') : 'portal';
+    const choices = isDealer ? P.dealerApps : P.scope.apps();
+    const app = choices.includes(P.vs('si.app', choices[0])) ? P.vs('si.app', choices[0]) : choices[0];
     const pick = (id) => { P.vsSet('si.user', id); P.render(); };
     const point = (icon, key) => h('li', null, h('span', { class: 'si-ico' }, P.icon(icon)), P.t(key));
     const featured = FEATURED.map(P.user).filter(Boolean);
@@ -82,7 +84,7 @@
           h('ul', { class: 'signin-points' }, point('shield', 'si.p1'), point('store', 'si.p2'), point('factory', 'si.p3'))),
         h('p', { class: 'signin-foot' }, tenant.demoNotice ? P.L(tenant.demoNotice) : P.t('si.sample'))),
       h('section', { class: 'signin-panel' },
-        h('form', { class: 'signin-card', onsubmit: (e) => { e.preventDefault(); P.signIn(picked.id, isDealer ? 'dealer' : app); } },
+        h('form', { class: 'signin-card', onsubmit: (e) => { e.preventDefault(); P.signIn(picked.id, app); } },
           h('div', { class: 'signin-head' },
             h('h2', null, P.t('si.title')),
             h('div', { class: 'seg seg-light', role: 'group', 'aria-label': P.t('demo.language') }, P.i18n.locales.map((l) => h('button', { type: 'button', class: l === P.locale ? 'on' : '', 'aria-pressed': l === P.locale ? 'true' : 'false', onclick: () => { try { localStorage.setItem('vp.localePinned', '1'); } catch (e) { /* storage blocked */ } P.i18n.set(l); } }, l === 'vi' ? 'Tiếng Việt' : 'English')))),
@@ -92,8 +94,8 @@
           h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.others')),
             h('select', { class: 'inp', onchange: (e) => pick(e.target.value) }, P.personOptions(users, picked.id, (u) => u.name + ' — ' + roleOf(u)))),
           h('label', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.email')), h('input', { class: 'inp', type: 'email', value: picked.email || '', readonly: true, autocomplete: 'off' })),
-          isDealer ? null : h('div', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.openIn')),
-            h('div', { class: 'si-apps', role: 'radiogroup', 'aria-label': P.t('si.openIn') }, P.scope.apps().map((a) => h('button', { type: 'button', role: 'radio', 'aria-checked': a === app ? 'true' : 'false', class: 'si-app' + (a === app ? ' on' : ''), onclick: () => { P.vsSet('si.app', a); P.render(); } }, P.icon(a === 'portal' ? 'layout' : a === 'mobile' ? 'phone' : 'factory'), P.t('app.' + a))))),
+          h('div', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.openIn')),
+            h('div', { class: 'si-apps', role: 'radiogroup', 'aria-label': P.t('si.openIn') }, choices.map((a) => h('button', { type: 'button', role: 'radio', 'aria-checked': a === app ? 'true' : 'false', class: 'si-app' + (a === app ? ' on' : ''), onclick: () => { P.vsSet('si.app', a); P.render(); } }, P.icon(APP_ICON[a]), P.t('app.' + a))))),
           h('button', { type: 'submit', class: 'btn btn-primary btn-big' }, P.t('si.go')),
           h('p', { class: 'si-note' }, P.t('si.noPassword')))));
   };
