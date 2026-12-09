@@ -84,8 +84,12 @@
 
   function navGroup(s, group, query) {
     if (s === 'home') return h('div', { class: 'nav-group nav-home' }, group.map(navLink));
-    const open = query || group.some(isCurrent) || P.vs('nav.open:' + s, false);
-    const toggle = () => { P.vsSet('nav.open:' + s, !open); P.render(); };
+    const pref = P.vs('nav.open:' + s, null);
+    const current = group.some(isCurrent);
+    // The current page's group reopens on each navigation, but a click on this page still wins.
+    const chosen = pref && (!current || pref.hash === location.hash);
+    const open = !!query || (chosen ? pref.open : current);
+    const toggle = () => { P.vsSet('nav.open:' + s, { open: !open, hash: location.hash }); P.render(); };
     return h('div', { class: 'nav-group' + (open ? ' open' : '') },
       h('button', { type: 'button', class: 'nav-title', 'aria-expanded': open ? 'true' : 'false', onclick: toggle },
         P.icon(SECTION_ICON[s]), h('span', null, P.t('nav.' + s)), h('span', { class: 'nav-n' }, String(group.length)), P.icon('chevron', 'nav-chev')),
