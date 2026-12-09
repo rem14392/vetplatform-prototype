@@ -63,7 +63,14 @@
   };
 
   const APP_ICON = { portal: 'layout', mobile: 'phone', factory: 'factory', dealer: 'layout', store: 'store' };
-  const FEATURED = ['u_owner', 'u_sd', 'u_am', 'u_s1', 'u_hr', 'u_dealer'];
+  // one person per role, from the company being shown
+  const FEATURED_ROLES = ['TENANT_OWNER', 'SALES_DIRECTOR', 'AREA_MANAGER', 'SALES_REP', 'HR_MANAGER', 'DEALER_OWNER', 'DEALER_CARE'];
+  function featuredFor(tenantId) {
+    const people = (P.db.users || []).filter((u) => (u.memberships || []).some((m) => m.tenantId === tenantId && m.status === 'ACTIVE' && m.type !== 'PLATFORM'));
+    const holder = (role) => people.find((u) => u.memberships.some((m) => m.tenantId === tenantId && m.roles.includes(role)));
+    return [...new Set(FEATURED_ROLES.map(holder).filter(Boolean))].slice(0, 6);
+  }
+  P.signInPeople = featuredFor;
   const roleOf = (u) => { const m = (u.memberships || [])[0]; return m ? m.roles.map((r) => P.tAny(['role.' + r])).join(', ') : ''; };
 
   P.signInScreen = () => {
@@ -75,7 +82,7 @@
     const app = choices.includes(P.vs('si.app', choices[0])) ? P.vs('si.app', choices[0]) : choices[0];
     const pick = (id) => { P.vsSet('si.user', id); P.render(); };
     const point = (icon, key) => h('li', null, h('span', { class: 'si-ico' }, P.icon(icon)), P.t(key));
-    const featured = FEATURED.map(P.user).filter(Boolean);
+    const featured = featuredFor(tenant.id);
     return h('div', { class: 'signin' },
       h('section', { class: 'signin-brand' },
         h('div', { class: 'signin-brand-top' }, P.brandMark('brand-mark-lg'), h('strong', null, tenant.name || '')),

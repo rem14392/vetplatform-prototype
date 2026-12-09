@@ -31,6 +31,9 @@ check('LaSan appears without a reset', P.db.tenants.some((t) => t.id === 't4') &
 win.localStorage.setItem('vp.db.v3', JSON.stringify(P.db));
 P.store.init();
 check('loading again adds nothing twice', P.db.dealerAccounts.length === dealersBefore + 15);
+const names = (t) => P.signInPeople(t).map((u) => u.name);
+check('the sign-in screen features LaSan people when LaSan is shown', ['Nguyễn Hải Đăng', 'Trần Gia Huy', 'Võ Văn Bảy'].every((n) => names('t4').includes(n)) && P.signInPeople('t4').every((u) => u.memberships[0].tenantId === 't4'));
+check('An Khang keeps its own featured people', ['Trần Minh Khang', 'Nguyễn Văn Tâm', 'Châu Văn Lợi'].every((n) => names('t1').includes(n)) && !names('t1').includes('Nguyễn Hải Đăng'));
 
 console.log('A changed demo pack refreshes what a browser saved');
 const stale = JSON.parse(JSON.stringify(P.db));
