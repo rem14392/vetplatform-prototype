@@ -47,5 +47,16 @@ win.localStorage.setItem('vp.db.v3', JSON.stringify(P.db));
 P.store.init();
 check('a pack already applied leaves saved rows alone', P.user('u4_owner').name === 'Edited in this browser');
 
+console.log('LaSan risk story and guided demo');
+as('u4_owner', 't4');
+const high = P.all('dealerAccounts').filter((d) => d.id.startsWith('l4d') && ['HIGH', 'CRITICAL'].includes(P.svc.risk.dependency(d.id).level)).map((d) => d.id).sort();
+check('only Huy\'s four dealers are high risk', high.join() === 'l4d1,l4d2,l4d3,l4d4');
+const steps = P.tour.steps('t4');
+const rendersAs = (st) => { P.session.signedOut = false; P.session.userId = st.user; P.session.tenantId = 't4'; P.session.app = st.app || 'portal'; return render(st.hash) && !!P.activeMembership(); };
+check('every guided-demo step opens without an error', steps.length === 10 && steps.every(rendersAs));
+P.tour.start('t4');
+check('the tour opens step one as the owner, with its panel', P.session.userId === 'u4_owner' && P.tour.active() && !!P.tour.panel());
+check('other companies have no tour', !P.tour.has('t1'));
+
 console.log(failed ? '\n' + failed + ' FAILED' : '\nall scenarios passed');
 process.exit(failed ? 1 : 0);

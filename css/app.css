@@ -243,6 +243,10 @@ button, a, select, input[type="checkbox"], .tbl tr.click { -webkit-tap-highlight
 
 /* stats and charts */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.stats-key { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.stats-key .stat { padding: 18px 20px 18px 22px; }
+.stats-key .stat-label { font-size: 14px; font-weight: 600; }
+.stats-key .stat-value { font-size: 34px; }
 .stat-link { display: block; text-decoration: none; color: inherit; border-radius: var(--r-lg); }
 .stat { position: relative; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px 14px 18px; box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease); }
 .stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-600); }
@@ -346,6 +350,19 @@ a > .stat:hover { border-color: var(--line-strong); box-shadow: var(--shadow); t
 .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--row-line); vertical-align: middle; }
 .tbl tbody tr:last-child td { border-bottom: 0; }
 .tbl .r { text-align: right; }
+.tbl .nw { white-space: nowrap; }
+.tour { position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100vw - 40px)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg, 0 12px 32px rgba(0,0,0,.18)); padding: 14px 16px 16px; }
+.tour-right { left: auto; right: 20px; }
+.tour-top { display: flex; align-items: center; justify-content: space-between; }
+.tour-n { font-size: 12px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+.tour-x { border: 0; background: none; color: var(--ink-soft); cursor: pointer; padding: 6px; margin: -6px; border-radius: 8px; min-width: 32px; min-height: 32px; }
+.tour-bar { height: 4px; background: var(--surface-2); border-radius: 4px; margin: 8px 0 10px; overflow: hidden; }
+.tour-bar span { display: block; height: 100%; background: var(--brand-600); }
+.tour-title { display: block; font-size: 16px; margin-bottom: 4px; }
+.tour p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.tour-acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.si-tour { width: 100%; justify-content: center; margin-top: 8px; }
+@media (max-width: 720px) { .tour { left: 10px; right: 10px; bottom: 74px; width: auto; padding: 12px 14px; } .tour p { font-size: 13px; margin-bottom: 10px; } }
 .tbl tr.click { cursor: pointer; }
 .tbl tbody tr { transition: background .12s var(--ease); }
 .tbl tr.click:hover td { background: var(--brand-50); }
@@ -537,7 +554,7 @@ a.card:hover { border-color: var(--line-strong); }
 .dealer-head nav a:hover { background: var(--neutral-tint); color: var(--ink); }
 .dealer-head nav a.on { background: var(--brand-700); color: #fff; font-weight: 600; }
 .dealer-who { display: flex; align-items: center; gap: 8px; }
-.dealer-who > span:nth-child(2) { display: grid; line-height: 1.25; margin-right: 6px; }
+.dealer-who > .dealer-id { display: grid; line-height: 1.25; margin-right: 6px; }
 .dealer-who small { font-size: 12px; }
 .dealer-body { flex: 1; }
 .dealer-body .page { margin: 0 auto; }
@@ -663,7 +680,7 @@ a.card:hover { border-color: var(--line-strong); }
   .multi, .si-people { grid-template-columns: 1fr; }
   .device { border-width: 6px; border-radius: 30px; }
   .phone { width: 100%; max-width: 392px; }
-  .dealer-who > span:nth-child(2) { display: none; }
+  .dealer-who > .dealer-id { display: none; }
   .tbl-tools { flex-wrap: wrap; }
   .tbl-scroll { max-height: none; }
   .tbl td { white-space: nowrap; }

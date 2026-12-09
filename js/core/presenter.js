@@ -104,6 +104,7 @@
           h('div', { class: 'field' }, h('span', { class: 'si-label' }, P.t('si.openIn')),
             h('div', { class: 'si-apps', role: 'radiogroup', 'aria-label': P.t('si.openIn') }, choices.map((a) => h('button', { type: 'button', role: 'radio', 'aria-checked': a === app ? 'true' : 'false', class: 'si-app' + (a === app ? ' on' : ''), onclick: () => { P.vsSet('si.app', a); P.render(); } }, P.icon(APP_ICON[a]), P.t('app.' + a))))),
           h('button', { type: 'submit', class: 'btn btn-primary btn-big' }, P.t('si.go')),
+          P.tour.has(tenant.id) ? h('button', { type: 'button', class: 'btn btn-ghost si-tour', title: P.t('tour.startHint'), onclick: () => P.tour.start(tenant.id) }, P.icon('map'), P.t('tour.start')) : null,
           h('p', { class: 'si-note' }, P.t('si.noPassword')))));
   };
 })(window.P);

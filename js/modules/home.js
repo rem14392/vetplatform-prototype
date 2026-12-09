@@ -53,7 +53,7 @@
   }
 
   function dashboard() {
-    const tiles = [];
+    const tiles = [], key = [];
     const visible = P.visibleDealerIds();
     const dealers = P.where('dealerAccounts', (d) => visible.has(d.id));
     const active = dealers.filter((d) => d.status === 'ACTIVE');
@@ -62,8 +62,8 @@
       const noPrimary = active.filter((d) => !P.svc.dealer.primary(d.id)).length;
       const noBackup = active.filter((d) => d.classification === 'STRATEGIC' && !P.svc.dealer.activeAssignments(d.id).some((a) => a.role === 'BACKUP')).length;
       tiles.push(stat(P.t('home.noPrimary'), noPrimary, '#/portal/dealers', noPrimary ? 'bad' : null));
-      tiles.push(stat(P.t('home.noBackup'), noBackup, '#/portal/risk', noBackup ? 'warn' : null));
-      tiles.push(stat(P.t('home.highRisk'), dealers.filter((d) => ['HIGH', 'CRITICAL'].includes(d.riskLevel)).length, '#/portal/risk', 'bad'));
+      key.push(stat(P.t('home.noBackup'), noBackup, '#/portal/risk', noBackup ? 'warn' : null));
+      key.push(stat(P.t('home.highRisk'), active.filter((d) => ['HIGH', 'CRITICAL'].includes(d.riskLevel)).length, '#/portal/risk', 'bad'));
     }
     if (P.can('activity.read')) {
       const overdue = P.where('relationshipCommitments', (c) => visible.has(c.dealerAccountId) && (c.status === 'OVERDUE' || (['OPEN', 'IN_PROGRESS'].includes(c.status) && c.dueDate < P.today()))).length;
@@ -75,7 +75,7 @@
       tiles.push(stat(P.t('home.expiring'), P.where('inventoryLots', (l) => l.qty > 0 && l.status === 'RELEASED' && P.daysBetween(P.today(), l.expiryDate) <= 60).length, '#/portal/lots', 'warn'));
     }
     if (P.can('product.read')) tiles.push(stat(P.t('home.regExpiring'), P.where('productRegistrations', (r) => P.daysBetween(P.today(), r.validTo) <= 60).length, '#/portal/registrations', 'bad'));
-    if (P.canAny(['finance.read', 'finance.read_ar'])) tiles.push(stat(P.t('home.overdueAr'), P.fmt.compact(P.svc.fin.overdue()), '#/portal/invoices', 'bad'));
+    if (P.canAny(['finance.read', 'finance.read_ar'])) key.push(stat(P.t('home.overdueAr'), P.fmt.compact(P.svc.fin.overdue()), '#/portal/invoices', 'bad'));
     if (P.can('approval.act')) tiles.push(stat(P.t('home.pendingApprovals'), P.where('approvalRequests', (a) => a.status === 'PENDING' && a.requestedBy !== P.session.userId && P.can(a.perm)).length, '#/portal/approvals', 'info'));
 
     const mine = P.where('notifications', (n) => n.userId === P.session.userId).slice(0, 6);
@@ -84,7 +84,8 @@
       title: P.t('home.title', { name: P.me().name }),
       subtitle: P.t('home.sub', { tenant: P.tenant().name }),
       body: [
-        UI.stats(tiles),
+        key.length ? h('div', { class: 'stats stats-key' }, key) : null,
+        tiles.length ? UI.stats(tiles) : null,
         P.can('dealer.read') ? salesCharts(active) : null,
         UI.grid(2,
           UI.section(P.t('nav.notifications'), mine.length ? notificationList(mine) : UI.allClear(P.t('home.nothing')), [UI.link(P.t('c.view'), '#/portal/notifications')]),

@@ -58,6 +58,7 @@
       h('label', { class: 'demo-ctl chk' }, h('input', { type: 'checkbox', checked: !!P.session.offline, onchange: (e) => P.auth.setOffline(e.target.checked) }), P.t('demo.offline')),
       sel(P.t('pr.scope'), P.scope.core() ? 'core' : 'all', ['all', 'core'].map((v) => ({ value: v, label: P.t('pr.scope.' + v) })), P.scope.set),
       h('button', { type: 'button', class: 'demo-btn', onclick: P.feedback.review }, P.icon('message'), P.t('fb.listBtn', { n: P.feedback.all().length })),
+      P.tour.has(P.session.tenantId) ? h('button', { type: 'button', class: 'demo-btn' + (P.tour.active() ? ' on' : ''), title: P.t('tour.startHint'), onclick: () => P.tour.start(P.session.tenantId) }, P.icon('map'), P.t('tour.start')) : null,
       h('button', { type: 'button', class: 'demo-btn' + (P.presenter.on() ? ' on' : ''), title: P.t('pr.hint'), 'aria-pressed': P.presenter.on() ? 'true' : 'false', onclick: P.presenter.toggle }, P.icon('play'), P.t('pr.mode')),
       h('button', { type: 'button', class: 'demo-reset', onclick: () => UI.confirm({ text: P.t('demo.resetConfirm'), danger: true, onYes: P.store.reset }) }, P.t('demo.reset'))));
   }
@@ -154,7 +155,7 @@
       h('header', { class: 'dealer-head' },
         h('div', { class: 'dealer-brand' }, P.brandMark(), h('div', null, h('strong', null, P.tenant().name || ''), h('div', { class: 'brand-sub' }, P.t('app.dealer')))),
         h('nav', { 'aria-label': P.t('c.navigation') }, items.map((n) => h('a', { href: n.href, class: isCurrent(n) || (n.home && !parse().parts.length) ? 'on' : '', 'aria-current': isCurrent(n) ? 'page' : null }, navLabel(n)))),
-        h('div', { class: 'dealer-who' }, P.shop && P.shop() && P.can('store.read') ? h('a', { class: 'btn btn-ghost', href: '#/store' }, P.icon('store'), P.t('app.store')) : null, UI.avatar(P.me().name), h('span', null, h('strong', null, dealer ? dealer.name : ''), h('small', { class: 'muted' }, P.me().name)), P.feedback.button(), themeButton(), signOutButton())),
+        h('div', { class: 'dealer-who' }, P.shop && P.shop() && P.can('store.read') ? h('a', { class: 'btn btn-ghost', href: '#/store' }, P.icon('store'), P.t('app.store')) : null, UI.avatar(P.me().name), h('span', { class: 'dealer-id' }, h('strong', null, dealer ? dealer.name : ''), h('small', { class: 'muted' }, P.me().name)), P.feedback.button(), themeButton(), signOutButton())),
       h('main', { id: 'content', class: 'dealer-body' }, content));
   }
 
@@ -200,6 +201,8 @@
     bar.appendChild(demoBar());
     root.textContent = '';
     root.appendChild(view());
+    const tour = P.tour.panel();
+    if (tour) root.appendChild(tour);
     const next = document.getElementById('content');
     if (next) { next.scrollTop = keep; next.setAttribute('tabindex', '-1'); if (!samePage) next.setAttribute('data-enter', ''); }
     document.getElementById('skip').textContent = P.t('c.skip');

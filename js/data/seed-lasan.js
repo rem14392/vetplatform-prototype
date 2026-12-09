@@ -3,7 +3,7 @@
 (function (P) {
   const S = P.store.seed, D = P.days;
   // bump the tag when this data changes, so browsers that saved the old rows get the new ones
-  const TAG = 'lasan-2';
+  const TAG = 'lasan-3';
   const PACK = { pack: TAG };
   const G = { global: true, pack: TAG };
   const L = (vi, en) => ({ vi, en });
@@ -116,6 +116,7 @@
     AS('l4t5', 5, 'u4_tech1', 'TECHNICAL_SUPPORT', -300), AS('l4t6', 6, 'u4_tech1', 'TECHNICAL_SUPPORT', -260), AS('l4t9', 9, 'u4_tech2', 'TECHNICAL_SUPPORT', -320), AS('l4t11', 11, 'u4_tech2', 'TECHNICAL_SUPPORT', -280),
     AS('l4t13', 13, 'u4_tech1', 'TECHNICAL_SUPPORT', -200), AS('l4t14', 14, 'u4_tech2', 'TECHNICAL_SUPPORT', -180),
     AS('l4m9', 9, 'u4_am2', 'AREA_MANAGER', -400), AS('l4m5', 5, 'u4_am1', 'AREA_MANAGER', -380),
+    AS('l4b13', 13, 'u4_s4', 'BACKUP', -150), AS('l4b14', 14, 'u4_s3', 'BACKUP', -140),
   ]), PACK);
 
   const SUBJECTS = ['Kiểm tra tồn kho hóa chất xử lý nước', 'Bệnh viện thủy sản: soi mẫu tôm, tư vấn phác đồ', 'Giới thiệu AQUA SAN cho vụ nuôi mới', 'Nhắc công nợ cuối vụ', 'Hướng dẫn dùng HẠ PHÈN đầu mùa mưa'];
@@ -123,10 +124,14 @@
   const tp = (id, n, by, daysAgo, k) => ({ tenantId: 't4', id, dealerAccountId: did(n), performedBy: by, type: KINDS[k % 5], channel: KINDS[k % 5] === 'DEALER_VISIT' ? 'IN_PERSON' : KINDS[k % 5] === 'MESSAGING' ? 'ZALO' : 'PHONE',
     occurredAt: new Date(Date.now() - daysAgo * 864e5).toISOString(), subject: SUBJECTS[k % 5], summary: SUBJECTS[k % 5], outcome: 'Đại lý ghi nhận, hẹn làm việc tiếp.', visibility: 'TEAM', source: 'MOBILE' });
   const own = DEALERS.flatMap(([n]) => [0, 1, 2, 3, 4].map((j) => tp('l4tp' + n + '_' + j, n, primary(n), 5 + n + j * 16, n + j)));
-  const shared = [[5, 'u4_tech1', 11], [6, 'u4_tech1', 19], [9, 'u4_tech2', 8], [11, 'u4_tech2', 15], [9, 'u4_am2', 26], [5, 'u4_am1', 31], [8, 'u4_s4', 22], [6, 'u4_s1', 37], [13, 'u4_tech1', 12], [14, 'u4_tech2', 20]]
+  const shared = [[5, 'u4_tech1', 11], [6, 'u4_tech1', 19], [9, 'u4_tech2', 8], [11, 'u4_tech2', 15], [9, 'u4_am2', 26], [5, 'u4_am1', 31], [8, 'u4_s4', 22], [6, 'u4_s1', 37], [13, 'u4_tech1', 12], [14, 'u4_tech2', 20],
+    [7, 'u4_am1', 9], [7, 'u4_tech1', 24], [10, 'u4_am2', 13], [10, 'u4_tech2', 29], [12, 'u4_am2', 17], [15, 'u4_tech1', 10], [8, 'u4_am2', 18], [13, 'u4_s4', 30], [14, 'u4_s3', 34]]
     .map(([n, by, ago], i) => tp('l4tx' + i, n, by, ago, i + 1));
   S('relationshipTouchpoints', own.concat(shared), PACK);
-  S('relationshipContacts', DEALERS.map(([n]) => ({ tenantId: 't4', id: 'rc4_' + n, dealerAccountId: did(n), contactId: 'c4_' + n, internalUserId: primary(n), strength: n <= 4 ? 5 : 4, lastInteractionAt: D(-(5 + n)) })), PACK);
+  // outside Huy's patch a second LaSan person also knows the dealer, so the risk story centres on him
+  const SECOND = { 5: 'u4_tech1', 6: 'u4_tech1', 7: 'u4_am1', 8: 'u4_am2', 9: 'u4_tech2', 10: 'u4_am2', 11: 'u4_tech2', 12: 'u4_tech2', 13: 'u4_tech1', 14: 'u4_tech2', 15: 'u4_tech1' };
+  const rc = (id, n, user, strength, ago) => ({ tenantId: 't4', id, dealerAccountId: did(n), contactId: 'c4_' + n, internalUserId: user, strength, lastInteractionAt: D(-ago) });
+  S('relationshipContacts', DEALERS.map(([n]) => rc('rc4_' + n, n, primary(n), n <= 4 ? 5 : 4, 5 + n)).concat(Object.keys(SECOND).map((n) => rc('rc4_' + n + 'b', +n, SECOND[n], 3, 12 + +n))), PACK);
   S('relationshipCommitments', t4([
     { id: 'cm4_1', dealerAccountId: did(1), description: 'Gửi kỹ sư bệnh viện thủy sản xuống kiểm tra ao bị phân trắng', dueDate: D(-3), status: 'OVERDUE', responsibleUserId: 'u4_s1', createdBy: 'u4_s1' },
     { id: 'cm4_2', dealerAccountId: did(3), description: 'Đổi 20 chai PARA KILL giao nhầm lô', dueDate: D(6), status: 'OPEN', responsibleUserId: 'u4_s1', createdBy: 'u4_s1' },
@@ -149,7 +154,7 @@
   }, PACK);
   S('continuitySnapshots', () => {
     const now = new Date();
-    return [41, 43, 44, 47, 49, 52].map((score, i, all) => {
+    return [49, 52, 55, 58, 61, 63].map((score, i, all) => {
       const m = new Date(now.getFullYear(), now.getMonth() - (all.length - i), 1);
       return { tenantId: 't4', id: 'cs4_' + i, month: m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0'), score };
     });

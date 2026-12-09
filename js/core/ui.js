@@ -191,7 +191,7 @@
             return h('th', { scope: 'col', class: c.align === 'right' ? 'r' : null, 'aria-sort': st.sort === i ? (st.dir > 0 ? 'ascending' : 'descending') : null },
               label ? h('button', { type: 'button', class: 'th-sort', onclick: sort }, label, st.sort === i ? h('span', { 'aria-hidden': 'true' }, st.dir > 0 ? ' ▲' : ' ▼') : null) : '');
           }))),
-          h('tbody', null, slice.length ? slice.map((r) => h('tr', { class: (onRow ? 'click ' : '') + (rowClass ? rowClass(r) || '' : ''), onclick: onRow ? (e) => { if (!e.target.closest('a,button,input,select')) onRow(r); } : null }, cols.map((c) => h('td', { class: c.align === 'right' ? 'r' : '' }, c.render ? c.render(r) : val(c, r))))) : h('tr', null, h('td', { colspan: cols.length }, st.q ? UI.empty(P.t('c.noMatch'), null, { icon: 'search' }) : empty && empty.nodeType ? empty : UI.empty(empty)))))),
+          h('tbody', null, slice.length ? slice.map((r) => h('tr', { class: (onRow ? 'click ' : '') + (rowClass ? rowClass(r) || '' : ''), onclick: onRow ? (e) => { if (!e.target.closest('a,button,input,select')) onRow(r); } : null }, cols.map((c) => h('td', { class: (c.align === 'right' ? 'r' : '') + (c.key === 'code' ? ' nw' : '') }, c.render ? c.render(r) : val(c, r))))) : h('tr', null, h('td', { colspan: cols.length }, st.q ? UI.empty(P.t('c.noMatch'), null, { icon: 'search' }) : empty && empty.nodeType ? empty : UI.empty(empty)))))),
       pages > 1 ? h('div', { class: 'pager' }, UI.btn('‹', () => { st.page = Math.max(0, st.page - 1); redraw(); }, 'ghost'), h('span', null, st.page + 1 + ' / ' + pages), UI.btn('›', () => { st.page = Math.min(pages - 1, st.page + 1); redraw(); }, 'ghost')) : null);
   };
   // keep the caret in a search box across full re-renders

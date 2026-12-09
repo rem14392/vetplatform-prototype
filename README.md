@@ -52,6 +52,8 @@ LaSan Group also has dealer portal data: sign in as Võ Văn Bảy (owner) or Ng
 
 Every company has data on every screen. An Khang holds the hand-made sample records; for areas where Phú Điền, Sao Biển or LaSan have none of their own, `js/data/seed-mirror.js` copies An Khang's records at load time, renamed to that company's own products, dealers and people, and adds sample staff for the roles they lack (finance, warehouse, QA and so on).
 
+For a LaSan meeting, press **Guided demo** in the prototype bar or on the sign-in screen. A small panel walks through ten screens in story order (continuity score, the dealers at risk, Trần Gia Huy's departure simulation, the sales app, the dealer portal, the Store app and the delivery map), switching to the right person for each step. The full menu stays usable throughout; the cross closes the tour. In LaSan's data only Huy's four dealers are high risk, so the story centres on him.
+
 LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
 Administration › Tenant settings › Product classes & species turns classes and groups on and off. At least one of each must stay on, a class with active products cannot be turned off, and every change is audited with the before and after sets. Company-specific species, such as a local fish name, can be added there in both languages.
