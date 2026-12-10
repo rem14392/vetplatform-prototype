@@ -10,6 +10,7 @@ window.P.i18n.add({
   'demo.platform': ['Nền tảng', 'Platform'],
   'demo.language': ['Ngôn ngữ', 'Language'],
   'demo.offline': ['Mất kết nối', 'Offline'],
+  'demo.tips': ['Hiện giải thích', 'Show explanations'],
   'demo.offlineOn': ['Ngoại tuyến', 'Offline'],
   'demo.reset': ['Khôi phục dữ liệu mẫu', 'Reset sample data'],
   'demo.resetConfirm': ['Xóa mọi thay đổi và nạp lại dữ liệu mẫu?', 'Discard all changes and reload the sample data?'],

@@ -54,6 +54,8 @@ Every company has data on every screen. An Khang holds the hand-made sample reco
 
 For a LaSan meeting, press **Guided demo** in the prototype bar or on the sign-in screen. A small panel walks through ten screens in story order (continuity score, the dealers at risk, Trần Gia Huy's departure simulation, the sales app, the dealer portal, the Store app and the delivery map), switching to the right person for each step. The full menu stays usable throughout; the cross closes the tour. In LaSan's data only Huy's four dealers are high risk, so the story centres on him.
 
+Every form field, table column, detail label and measure card has a small **i** icon; hovering, focusing or tapping it explains what the item is for, in both languages. Buttons explain themselves on hover. The explanations live in `js/data/help-*.js` as `help.<label key>` entries, `js/core/help.js` attaches them by matching the label text, and **Show explanations** in the prototype options turns the icons off. `node tools/scenario-help.js` fails if a rendered label has no explanation.
+
 LaSan Group is a demo for a prospect: its products, prices, ingredients and dosages come from lasangroup.vn, while its people, dealers and figures are invented. A notice in the prototype bar and on the sign-in screen says so, and `node tools/scenario-lasan.js` checks it. Packs that must stay private go in `local/` and load through a `<script data-local-pack>` tag; the publish workflow removes them.
 
 Administration › Tenant settings › Product classes & species turns classes and groups on and off. At least one of each must stay on, a class with active products cannot be turned off, and every change is audited with the before and after sets. Company-specific species, such as a local fish name, can be added there in both languages.
@@ -146,7 +148,7 @@ As the planner, release a production order against an approved formula. As an op
 5. Stock and Reports: lots and expiry by product, takings, margin and revenue by brand. The shop sells several brands, and its farmers stay with the shop.
 6. Nguyễn Thị Mai (staff) can sell and collect but does not see Reports.
 
-**Deliveries on the map, drivers and carriers**
+**Deliveries on the map, drivers and carriers (proposed in ADR 0006)**
 
 1. As Nguyễn Hải Đăng (LaSan) or Trần Minh Khang (An Khang), open Logistics › Delivery map. Trucks move along their routes with the next stop and arrival time; switch to "Fast simulation ×60" to watch them drive. Pick a truck to see its stops; "Whole country" also shows parcels with carriers at their latest hub.
 2. Logistics › Carriers: Viettel Post, VNPost, GHN, GHTK, J&T and Ahamove. Connect one in sandbox, compare fees for a waiting delivery and create a waybill. The status table shows how each carrier's codes map to one platform status.
@@ -179,6 +181,7 @@ node tools/scenario-mfg.js          production, quality, traceability, recall
 node tools/scenario-sales.js        order to cash, delivery, commission
 node tools/scenario-finance.js      ledger, periods, receivables, payroll
 node tools/scenario-kernel.js       settings, roles, import, localization, tracing
+node tools/scenario-help.js         an explanation for every rendered label
 node tools/scenario-reports.js      dashboards
 node tools/scenario-apps.js         sales mobile and dealer portal
 node tools/scenario-factory.js      warehouse and factory app

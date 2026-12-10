@@ -56,6 +56,7 @@
       tenants.length > 1 ? sel(P.t('demo.tenant'), P.session.tenantId, tenants.map((t) => ({ value: t.id, label: t.name })), P.auth.switchTenant) : null,
       h('div', { class: 'seg', role: 'group', 'aria-label': P.t('demo.language') }, P.i18n.locales.map((l) => h('button', { type: 'button', class: l === P.locale ? 'on' : '', onclick: () => { localStorage.setItem('vp.localePinned', '1'); P.i18n.set(l); } }, l === 'vi' ? 'Tiếng Việt' : 'English'))),
       h('label', { class: 'demo-ctl chk' }, h('input', { type: 'checkbox', checked: !!P.session.offline, onchange: (e) => P.auth.setOffline(e.target.checked) }), P.t('demo.offline')),
+      h('label', { class: 'demo-ctl chk' }, h('input', { type: 'checkbox', checked: P.help.enabled(), onchange: (e) => P.help.set(e.target.checked) }), P.t('demo.tips')),
       sel(P.t('pr.scope'), P.scope.core() ? 'core' : 'all', ['all', 'core'].map((v) => ({ value: v, label: P.t('pr.scope.' + v) })), P.scope.set),
       h('button', { type: 'button', class: 'demo-btn', onclick: P.feedback.review }, P.icon('message'), P.t('fb.listBtn', { n: P.feedback.all().length })),
       P.tour.has(P.session.tenantId) ? h('button', { type: 'button', class: 'demo-btn' + (P.tour.active() ? ' on' : ''), title: P.t('tour.startHint'), onclick: () => P.tour.start(P.session.tenantId) }, P.icon('map'), P.t('tour.start')) : null,
@@ -219,5 +220,6 @@
     window.addEventListener('hashchange', () => { const r = document.getElementById('modal-root'); r.textContent = ''; P.render(); });
     document.getElementById('skip').addEventListener('click', () => { const c = document.getElementById('content'); if (c) c.focus(); });
     P.render();
+    P.help.install();
   };
 })(window.P);
