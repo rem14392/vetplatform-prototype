@@ -22,7 +22,7 @@ The dark bar at the top belongs to the prototype, not the product. Use it to swi
 - **Tenant:** shown when the person belongs to more than one organization (the independent agent).
 - **Language:** Vietnamese or English.
 - **Offline:** simulates a lost connection for the device apps.
-- **Presenter mode:** hides this bar and opens a branded sign-in screen, so a customer sees a product rather than a test harness. Move the pointer to the top edge of the screen, or press Alt+Shift+P, to bring the bar back.
+- **Presenter mode:** opens a branded sign-in screen, so a customer sees a product rather than a test harness. The bar stays visible; Alt+Shift+P switches presenter mode on or off.
 - **Scope:** "Keeping customers when people leave" trims the management menu to customer continuity, the dealer network, customer retention and employees, and drops the factory app from the sign-in screen. Every other screen still opens from a link. "Whole platform" shows everything.
 - **Feedback (n):** lists every comment collected so far, exports them to a CSV file for Excel, or clears them.
 - **Reset sample data:** discards every change.

@@ -2,7 +2,7 @@
   const UI = P.ui, h = P.h;
   P.i18n.add({
     'pr.mode': ['Chế độ trình chiếu', 'Presenter mode'],
-    'pr.hint': ['Ẩn thanh công cụ mẫu. Di chuột lên mép trên màn hình hoặc nhấn Alt+Shift+P để hiện lại.', 'Hides the prototype bar. Move the pointer to the top edge or press Alt+Shift+P to bring it back.'],
+    'pr.hint': ['Mở màn hình đăng nhập mang thương hiệu doanh nghiệp để trình chiếu cho khách hàng. Nhấn Alt+Shift+P để bật hoặc tắt.', 'Opens a branded sign-in screen for presenting to customers. Press Alt+Shift+P to switch it on or off.'],
     'si.title': ['Đăng nhập', 'Sign in'],
     'si.sub': ['Chọn một người dùng mẫu để xem nền tảng đúng theo vai trò của họ.', 'Choose a sample user to see the platform exactly as their role does.'],
     'si.tagline': ['Quản lý mạng lưới đại lý, giữ chân khách hàng và sản xuất thuốc thú y trên một nền tảng.', 'Dealer network, customer retention and veterinary-medicine manufacturing on one platform.'],

@@ -4,7 +4,7 @@ P.i18n.add({
   'help.demo.offline': ['Giả lập mất mạng để xem ứng dụng di động lưu thao tác và đồng bộ lại sau.', 'Simulates losing the connection to see how the mobile apps queue work and sync later.'],
   'help.demo.tips': ['Bật hoặc tắt các biểu tượng i giải thích ý nghĩa của từng trường và nút.', 'Turns the i icons that explain each field and button on or off.'],
   'help.pr.scope': ['Thu gọn menu về các tính năng giữ khách khi nhân sự rời đi, hoặc hiện toàn bộ nền tảng.', 'Narrows the menu to the features that keep customers when people leave, or shows the whole platform.'],
-  'help.pr.mode': ['Phóng to chữ và ẩn chi tiết phụ để trình chiếu bản mẫu cho khách hàng.', 'Enlarges text and hides secondary detail for presenting the prototype to customers.'],
+  'help.pr.mode': ['Mở màn hình đăng nhập mang thương hiệu doanh nghiệp để trình chiếu cho khách hàng; thanh bản mẫu vẫn luôn hiện.', 'Opens a branded sign-in screen for presenting to customers; the prototype bar stays visible.'],
   'help.tour.start': ['Bắt đầu bài demo từng bước, tự mở đúng màn hình và người dùng cho mỗi bước.', 'Starts the step-by-step demo, opening the right screen and person for each step.'],
   'help.demo.more': ['Mở các tùy chọn của bản mẫu: ứng dụng, người dùng, ngôn ngữ và dữ liệu mẫu.', 'Opens the prototype options: app, person, language and sample data.'],
   'help.demo.less': ['Thu gọn thanh tùy chọn của bản mẫu.', 'Collapses the prototype options bar.'],
