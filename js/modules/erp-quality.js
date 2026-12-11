@@ -649,6 +649,7 @@
       { key: 'shippedQty', label: () => P.t('rc.shipped'), align: 'right', render: (d) => P.fmt.num(d.shippedQty) }, { key: 'returnedQty', label: () => P.t('rc.returned'), align: 'right', render: (d) => P.fmt.num(d.returnedQty) },
       { key: 'disposedQty', label: () => P.t('rc.disposed'), align: 'right', render: (d) => P.fmt.num(d.disposedQty) }, { key: 'consumedQty', label: () => P.t('rc.consumed'), align: 'right', render: (d) => P.fmt.num(d.consumedQty) },
       { key: 'open', label: () => P.t('rc.open'), align: 'right', render: (d) => { const n = d.shippedQty - accounted(d); return n ? UI.badge('PENDING', P.fmt.num(n), 'warn') : UI.badge('OK', '0', 'good'); } },
+      { key: 'shopFarmers', label: () => P.t('rc.shopFarmers'), align: 'right', render: (d) => { const p = P.svc.retail && P.svc.retail.recallProgress(r, d.dealerAccountId); return p ? p.contacted + ' / ' + p.affected : '—'; } },
       { key: 'x', label: '', render: (d) => (active(r) && P.can('recall.execute') ? UI.btn(P.t('rc.record'), () => dealerDialog(r, d), 'ghost') : '') },
     ] }));
   }

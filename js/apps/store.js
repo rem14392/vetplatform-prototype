@@ -57,6 +57,32 @@
     'err.STORE_SHARE_NEEDS_SELLOUT': ['Cần chia sẻ số lượng bán ra trước', 'Share sell-out quantities first'],
     'so.valueOff': ['Cửa hàng không chia sẻ doanh thu bán ra; chỉ có số lượng.', 'The shop does not share sell-out value; quantities only.'],
     'tab.sellOut': ['Bán ra và tồn kho', 'Sell-out and stock'],
+    'sto.state.RECALLED': ['Đang thu hồi', 'Recalled'], 'sto.reason.RECALL': ['Tách riêng do thu hồi', 'Set aside for recall'],
+    'sto.att.recall': ['Thu hồi {no}: {item}, lô {lot}. Ngừng bán; còn {n} khách đã mua chưa được liên hệ.', 'Recall {no}: {item}, lot {lot}. Stop selling; {n} farmers who bought it still need a call.'],
+    'sto.att.incoming': ['Hàng đang về: phiếu giao {no}, {n} sản phẩm. Kiểm và nhập kho khi nhận.', 'Delivery {no} is on its way with {n} products. Check it and put it on the shelf when it arrives.'],
+    'sto.reorder': ['Đặt hàng {n} sản phẩm sắp hết', 'Reorder {n} low products'], 'sto.reordered': ['Đã đưa {n} sản phẩm vào giỏ hàng của Cổng đại lý', '{n} products added to the dealer-portal cart'],
+    'sto.rcv.title': ['Nhập hàng', 'Receive'], 'sto.rcv.sub': ['Hàng từ nhà sản xuất trên nền tảng về sẵn số lô, hạn dùng và số lượng. Kiểm đếm, sửa nếu thiếu, rồi xác nhận.', 'Deliveries from manufacturers on the platform arrive with lots, expiry and quantities filled in. Count, correct any shortfall, then confirm.'],
+    'sto.rcv.from': ['Phiếu giao {no} từ {tenant}', 'Delivery {no} from {tenant}'], 'sto.rcv.status': ['{status} · {date}', '{status} · {date}'],
+    'sto.rcv.shipped': ['Số lượng giao', 'Shipped'], 'sto.rcv.got': ['Thực nhận', 'Received'], 'sto.rcv.confirm': ['Xác nhận nhập kho', 'Confirm receipt'],
+    'sto.rcv.done': ['Đã nhập kho phiếu {no}', 'Delivery {no} is on the shelf'], 'sto.rcv.diffDone': ['Đã nhập kho phiếu {no}, có chênh lệch; nhà sản xuất đã được báo', 'Delivery {no} received with a difference; the manufacturer has been told'],
+    'sto.rcv.none': ['Không có hàng nào đang về', 'Nothing is on its way'], 'sto.rcv.recent': ['Đã nhập gần đây', 'Recently received'], 'sto.rcv.delivery': ['Phiếu giao', 'Delivery'], 'sto.rcv.lines': ['Số dòng', 'Lines'],
+    'sto.rcv.diff': ['Có chênh lệch', 'Difference'], 'sto.rcv.full': ['Đủ hàng', 'Complete'], 'sto.rcv.manual': ['Nhập hàng nhà cung cấp khác', 'Receive from another supplier'],
+    'sto.rcv.manualIntro': ['Dùng cho hàng không đi qua nền tảng. Ghi đúng số lô và hạn dùng in trên bao bì.', 'For goods that do not come through the platform. Record the lot and expiry printed on the pack.'],
+    'sto.rcv.manualDone': ['Đã nhập kho', 'Received'], 'sto.f.supplier': ['Nhà cung cấp', 'Supplier'],
+    'err.STORE_RECEIVE_QTY': ['Số thực nhận phải từ 0 đến {shipped}', 'Received must be between 0 and {shipped}'],
+    'ntf.shopShort': ['{shop} nhận phiếu giao {no} có chênh lệch số lượng', '{shop} received delivery {no} with a quantity difference'],
+    'sto.rc.title': ['Thu hồi', 'Recalls'], 'sto.rc.sub': ['Thông báo thu hồi từ nhà sản xuất. Cửa hàng thấy khách nào đã mua lô bị thu hồi; nhà sản xuất chỉ thấy số lượng đã liên hệ.', 'Recall notices from manufacturers. The shop sees which farmers bought the lot; the manufacturer sees only how many were contacted.'],
+    'sto.rc.none': ['Không có thông báo thu hồi nào', 'No recall notices'], 'sto.rc.one': ['Thu hồi {no}', 'Recall {no}'], 'sto.rc.buyers': ['Khách đã mua', 'Farmers who bought it'], 'sto.rc.contacted': ['Đã liên hệ', 'Contacted'],
+    'sto.rc.stop': ['Ngừng bán lô này ngay. Lý do: {reason}', 'Stop selling this lot now. Reason: {reason}'], 'sto.rc.onShelf': ['Còn trên kệ', 'Still on the shelf'], 'sto.rc.cannotSell': ['không bán được', 'cannot be sold'], 'sto.rc.cleared': ['đã tách riêng', 'set aside'],
+    'sto.rc.walkIns': ['Đơn khách lẻ', 'Walk-in sales'], 'sto.rc.walkInsHint': ['không rõ người mua', 'buyer unknown'], 'sto.rc.farmers': ['Khách đã mua lô này', 'Farmers who bought this lot'],
+    'sto.rc.private': ['Danh sách này chỉ cửa hàng thấy. Nhà sản xuất chỉ nhận số khách đã được liên hệ.', 'Only the shop sees this list. The manufacturer receives only the number of farmers contacted.'],
+    'sto.rc.bought': ['Đã mua', 'Bought'], 'sto.rc.contact': ['Liên hệ', 'Contact'], 'sto.rc.notYet': ['Chưa liên hệ', 'Not yet'], 'sto.rc.action': ['Thao tác', 'Action'],
+    'sto.rc.record': ['Ghi nhận liên hệ', 'Record contact'], 'sto.rc.again': ['Liên hệ lại', 'Contact again'], 'sto.rc.recorded': ['Đã ghi nhận liên hệ', 'Contact recorded'],
+    'sto.rc.contactTitle': ['Liên hệ {name}', 'Contact {name}'], 'sto.rc.contactIntro': ['Số điện thoại {phone}. Đã mua {qty} đơn vị của lô bị thu hồi.', 'Phone {phone}. Bought {qty} units of the recalled lot.'],
+    'sto.rc.method': ['Cách liên hệ', 'How'], 'sto.rc.note': ['Ghi chú', 'Note'], 'sto.rc.m.CALL': ['Gọi điện', 'Phone call'], 'sto.rc.m.ZALO': ['Nhắn Zalo', 'Zalo message'], 'sto.rc.m.VISIT': ['Đến tận nơi', 'Visit'],
+    'sto.rc.setAside': ['Tách riêng {n} đơn vị', 'Set aside {n} units'], 'sto.rc.setAsideConfirm': ['Chuyển toàn bộ hàng của lô bị thu hồi ra khỏi kho bán? Hàng sẽ chờ nhà sản xuất nhận lại.', 'Move all stock of the recalled lot out of sellable stock? It waits for the manufacturer to collect it.'],
+    'sto.rc.setAsideYes': ['Tách riêng', 'Set aside'], 'sto.rc.setAsideDone': ['Đã tách riêng hàng bị thu hồi', 'Recalled stock set aside'],
+    'rc.shopFarmers': ['Nông dân đã liên hệ', 'Farmers contacted'],
     'so.onNote': ['{shop} chia sẻ tổng bán ra hằng ngày các sản phẩm {tenant} từ {date}. Không bao gồm khách hàng, giá nhập hay nhãn hàng khác của cửa hàng.', '{shop} shares daily sell-out of {tenant} products since {date}. It never includes the shop’s farmers, cost prices or other brands.'],
     'so.offNote': ['{shop} đã tắt chia sẻ bán ra ngày {date}. Số liệu chia sẻ đến ngày đó vẫn được giữ. Việc chia sẻ là tự nguyện; nếu cần trao đổi, nhờ chăm sóc đại lý liên hệ cửa hàng.', '{shop} stopped sharing sell-out on {date}. What was shared up to then is kept. Sharing is the shop’s choice; if it needs discussing, ask dealer care to talk to the shop.'],
     'so.stockOff': ['Cửa hàng không chia sẻ mức tồn kho.', 'The shop does not share stock levels.'],
@@ -72,7 +98,7 @@
   });
 
   P.roles.grant('DEALER_OWNER', ['store.*']);
-  P.roles.grant('DEALER_STAFF', ['store.read', 'store.sell', 'store.credit', 'store.farmer']);
+  P.roles.grant('DEALER_STAFF', ['store.read', 'store.sell', 'store.credit', 'store.farmer', 'store.receive', 'store.recall']);
 
   const SOON_DAYS = 60;
   const PAYMENTS = ['CASH', 'TRANSFER', 'CREDIT'];
@@ -99,18 +125,19 @@
     const index = new Map();
     const id = shopId || (P.shop() || {}).id;
     const byLot = P.groupBy(P.where('shopStockTx', (t) => t.shopId === id), (t) => t.itemId + '|' + t.lotNo);
-    for (const key in byLot) addLot(index, byLot[key]);
+    const recalled = recalledKeys(P.get('shops', id));
+    for (const key in byLot) addLot(index, byLot[key], recalled.has(key));
     for (const lots of index.values()) lots.sort(byExpiry);
     return index;
   }
-  function addLot(index, rows) {
-    const lot = { itemId: rows[0].itemId, lotNo: rows[0].lotNo, expiry: rows[0].expiry, qty: P.sum(rows, 'qty') };
+  function addLot(index, rows, recalled) {
+    const lot = { itemId: rows[0].itemId, lotNo: rows[0].lotNo, expiry: rows[0].expiry, qty: P.sum(rows, 'qty'), recalled };
     if (lot.qty <= 0) return;
     if (!index.has(lot.itemId)) index.set(lot.itemId, []);
     index.get(lot.itemId).push(lot);
   }
-  const sellable = (lot) => lot.expiry >= P.today();
-  const lotState = (lot) => (!sellable(lot) ? 'EXPIRED' : P.daysBetween(P.today(), lot.expiry) <= SOON_DAYS ? 'SOON' : 'OK');
+  const sellable = (lot) => lot.expiry >= P.today() && !lot.recalled;
+  const lotState = (lot) => (lot.recalled ? 'RECALLED' : lot.expiry < P.today() ? 'EXPIRED' : P.daysBetween(P.today(), lot.expiry) <= SOON_DAYS ? 'SOON' : 'OK');
   const onHand = (index, itemId) => P.sum((index.get(itemId) || []).filter(sellable), 'qty');
   function itemState(index, it) {
     const qty = onHand(index, it.id);
@@ -118,7 +145,7 @@
     if (qty < it.minStock) return 'LOW';
     return (index.get(it.id) || []).some((l) => lotState(l) === 'SOON') ? 'SOON' : 'OK';
   }
-  const STATE_KIND = { OK: 'good', LOW: 'warn', OUT: 'bad', SOON: 'warn', EXPIRED: 'bad' };
+  const STATE_KIND = { OK: 'good', LOW: 'warn', OUT: 'bad', SOON: 'warn', EXPIRED: 'bad', RECALLED: 'bad' };
   const stateTag = (s) => UI.badge(s, P.t('sto.state.' + s), STATE_KIND[s]);
   function soldPerDay(itemId) {
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
@@ -247,6 +274,113 @@
   }
   P.svc.retail = { shopFor, sharing, sharedSellOut, sellOutReport, setShare, LOW_COVER_DAYS };
 
+  // ---- receiving platform deliveries (screen 5): pre-filled with the manufacturer's lots ----
+  const INBOUND = ['DISPATCHED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
+  const lotInfo = (lotId) => P.get('inventoryLots', lotId) || {};
+  const myLinks = () => { const s = P.shop(); return s ? s.links.filter((l) => l.tenantId === P.session.tenantId) : []; };
+  function incoming() {
+    const shop = P.shop();
+    if (!shop) return [];
+    const done = new Set(P.where('shopReceipts', (r) => r.shopId === shop.id).map((r) => r.tenantId + '|' + r.deliveryId));
+    const since = P.days(-60), dealers = new Set(myLinks().map((l) => l.dealerAccountId));
+    return P.where('deliveries', (d) => dealers.has(d.dealerAccountId) && INBOUND.includes(d.status) && (d.shippedAt || d.plannedDate || '') >= since && !done.has(P.session.tenantId + '|' + d.id));
+  }
+  const itemFor = (shopId, productId) => P.find('shopItems', (it) => it.shopId === shopId && it.productRef && it.productRef.tenantId === P.session.tenantId && it.productRef.productId === productId);
+  function newItem(shop, d, line) {
+    const p = P.get('products', line.productId) || {}, so = P.get('salesOrders', d.salesOrderId) || { lines: [] };
+    const cost = (so.lines.find((l) => l.productId === line.productId) || {}).price || p.listPrice || 0;
+    return P.insert('shopItems', { shopId: shop.id, name: p.name || line.productId, brand: P.tenant().name, unit: P.L(p.pack) || p.uom || '', price: Math.round((cost * 1.25) / 1000) * 1000, cost,
+      minStock: 5, prescription: !!p.prescription, status: 'ACTIVE', productRef: { tenantId: P.session.tenantId, productId: line.productId } });
+  }
+  function receiveDelivery(deliveryId, received) {
+    P.requireCan('store.receive');
+    const shop = P.shop(), d = incoming().find((x) => x.id === deliveryId);
+    if (!shop || !d) P.fail('NOT_FOUND');
+    const qtys = d.lines.map((l, i) => (received && received[i] != null ? Number(received[i]) : l.qty));
+    d.lines.forEach((l, i) => { if (!(qtys[i] >= 0) || qtys[i] > l.qty) P.fail('STORE_RECEIVE_QTY', { shipped: l.qty }); });
+    const lines = d.lines.map((l, i) => {
+      const it = itemFor(shop.id, l.productId) || newItem(shop, d, l), lot = lotInfo(l.lotId);
+      return { itemId: it.id, productId: l.productId, lotNo: lot.lotNo || l.lotId, expiry: lot.expiryDate, shipped: l.qty, received: qtys[i] };
+    });
+    const receipt = P.insert('shopReceipts', { shopId: shop.id, tenantId: P.session.tenantId, deliveryId: d.id, deliveryNo: d.no, lines, difference: lines.some((l) => l.received !== l.shipped), at: P.now(), by: P.session.userId });
+    for (const l of lines.filter((x) => x.received > 0)) P.insert('shopStockTx', { shopId: shop.id, itemId: l.itemId, lotNo: l.lotNo, expiry: l.expiry, qty: l.received, reason: 'RECEIVE', receiptId: receipt.id, at: receipt.at, by: P.session.userId });
+    P.audit('SHOP_RECEIPT', 'delivery', d.id, { difference: receipt.difference });
+    if (receipt.difference) P.notify({ to: P.svc.dealer.activeAssignments(d.dealerAccountId).map((a) => a.assigneeUserId), key: 'ntf.shopShort', params: { shop: shop.name, no: d.no }, link: P.href('delivery', d.id) });
+    return receipt;
+  }
+  function receiveManual(v) {
+    P.requireCan('store.receive');
+    const shop = P.shop(), it = item(v.itemId);
+    if (!shop || it.shopId !== shop.id) P.fail('NOT_FOUND');
+    if (!(v.qty > 0)) P.fail('MIN', { min: 1 });
+    return P.insert('shopStockTx', { shopId: shop.id, itemId: it.id, lotNo: String(v.lotNo).trim(), expiry: v.expiry, qty: v.qty, reason: 'RECEIVE', note: v.supplier || '', at: P.now(), by: P.session.userId });
+  }
+
+  // ---- reorder: low stock fills the dealer-portal cart of the right manufacturer ----
+  function reorderLines() {
+    const index = stockIndex();
+    return mine('shopItems', (it) => it.productRef && it.productRef.tenantId === P.session.tenantId && ['LOW', 'OUT'].includes(itemState(index, it)))
+      .map((it) => ({ item: it, productId: it.productRef.productId, qty: Math.max(it.minStock * 2, Math.ceil(soldPerDay(it.id) * 30)) - onHand(index, it.id) }))
+      .filter((x) => x.qty > 0);
+  }
+  function reorder() {
+    P.requireCan('store.order');
+    const lines = reorderLines(), cart = P.dealerPortal.cart();
+    for (const l of lines) cart.qty[l.productId] = (cart.qty[l.productId] || 0) + l.qty;
+    P.audit('SHOP_REORDER', 'shop', P.shop().id, { lines: lines.length });
+    return lines.length;
+  }
+
+  // ---- recalls to farmer level (screen 6, RETAIL-009) ---------------------
+  const RECALL_LIVE = ['APPROVED', 'IN_EXECUTION', 'RECONCILING', 'CLOSED'];
+  const lotKeys = (items, lotNos) => new Set(items.flatMap((it) => lotNos.map((n) => it.id + '|' + n)));
+  function recallView(shop, tenantId, r) {
+    const lotNos = (r.lotIds || []).map((id) => lotInfo(id).lotNo).filter(Boolean);
+    const items = P.where('shopItems', (it) => it.shopId === shop.id && it.productRef && it.productRef.tenantId === tenantId && it.productRef.productId === r.productId);
+    const keys = lotKeys(items, lotNos);
+    const hit = (s) => s.lines.filter((l) => keys.has(l.itemId + '|' + l.lotNo));
+    const sales = P.where('retailSales', (s) => s.shopId === shop.id && hit(s).length);
+    const contacts = P.where('recallContacts', (c) => c.shopId === shop.id && c.recallId === r.id);
+    const byFarmer = P.groupBy(sales.filter((s) => s.farmerId), 'farmerId');
+    const buyers = Object.keys(byFarmer).map((farmerId) => ({ id: farmerId, farmerId, qty: P.sum(byFarmer[farmerId].flatMap(hit), 'qty'), lastAt: byFarmer[farmerId].map((s) => s.at).sort().pop(),
+      contact: contacts.filter((c) => c.farmerId === farmerId).sort((a, b) => P.collate(b.at, a.at))[0] || null }));
+    return { id: r.id, recall: r, lotNos, items, keys, buyers, walkIns: sales.filter((s) => !s.farmerId).length, contacted: buyers.filter((b) => b.contact).length };
+  }
+  function shopRecalls(shop) {
+    shop = shop || P.shop();
+    if (!shop) return [];
+    const dealers = new Set(shop.links.filter((l) => l.tenantId === P.session.tenantId).map((l) => l.dealerAccountId));
+    return P.where('recalls', (r) => !r.mock && RECALL_LIVE.includes(r.status) && (r.dealerIds || []).some((id) => dealers.has(id)))
+      .map((r) => recallView(shop, P.session.tenantId, r)).filter((v) => v.items.length);
+  }
+  const recalledKeys = (shop) => new Set(shopRecalls(shop).flatMap((v) => [...v.keys]));
+  function setAside(recallId) {
+    P.requireCan('store.recall');
+    const shop = P.shop(), v = shopRecalls().find((x) => x.id === recallId);
+    if (!v) P.fail('NOT_FOUND');
+    const lots = [...stockIndex().values()].flat().filter((l) => v.keys.has(l.itemId + '|' + l.lotNo) && l.qty > 0);
+    for (const l of lots) P.insert('shopStockTx', { shopId: shop.id, itemId: l.itemId, lotNo: l.lotNo, expiry: l.expiry, qty: -l.qty, reason: 'RECALL', recallId, at: P.now(), by: P.session.userId });
+    P.audit('SHOP_RECALL_SET_ASIDE', 'recall', recallId, { qty: P.sum(lots, 'qty') });
+    return P.sum(lots, 'qty');
+  }
+  function recordContact(recallId, farmerId, method, note) {
+    P.requireCan('store.recall');
+    const shop = P.shop(), v = shopRecalls().find((x) => x.id === recallId);
+    if (!v || !v.buyers.some((b) => b.farmerId === farmerId)) P.fail('NOT_FOUND');
+    const row = P.insert('recallContacts', { shopId: shop.id, recallId, farmerId, method, note: note || '', at: P.now(), by: P.session.userId });
+    P.audit('SHOP_RECALL_CONTACT', 'recall', recallId, { method });
+    return row;
+  }
+  // the manufacturer sees counts only, never who the farmers are
+  function recallProgress(r, dealerId) {
+    const shop = shopFor(P.session.tenantId, dealerId);
+    if (!shop) return null;
+    const v = recallView(shop, P.session.tenantId, r);
+    return { affected: v.buyers.length, contacted: v.contacted, walkIns: v.walkIns };
+  }
+  Object.assign(P.svc.retail, { recallProgress });
+  Object.assign(P.storeCmd, { incoming, receiveDelivery, receiveManual, reorderLines, reorder, shopRecalls, setAside, recordContact });
+
   const collectModal = (f) => UI.formModal({
     title: P.t('sto.collectTitle', { name: f.name }), intro: P.t('sto.collectIntro', { name: f.name, amount: money(balanceOf(f.id)) }), submitLabel: P.t('sto.collect'),
     fields: [{ name: 'amount', type: 'money', label: 'sto.f.amount', required: true, min: 1000, default: balanceOf(f.id) }, { name: 'method', type: 'select', label: 'sto.f.method', required: true, default: 'CASH', options: ['CASH', 'TRANSFER'].map((v) => ({ value: v, label: P.t('sto.pay.' + v) })) }],
@@ -272,13 +406,14 @@
     col('payment', 'sto.payment', (s) => P.t('sto.pay.' + s.payment)), col('total', 'sto.col.total', (s) => money(s.total), 'right')];
 
   function attention(index) {
-    const notes = [];
+    const notes = shopRecalls().filter((v) => v.recall.status !== 'CLOSED').map((v) => ({ kind: 'bad', text: P.t('sto.att.recall', { no: v.recall.no, item: pname(v.recall.productId), lot: v.lotNos.join(', '), n: v.buyers.length - v.contacted }), href: '#/store/recalls/' + v.id }));
+    for (const d of incoming()) notes.push({ kind: 'info', text: P.t('sto.att.incoming', { no: d.no, n: d.lines.length }), href: '#/store/receive' });
     for (const it of mine('shopItems')) notes.push(...itemNotes(index, it));
     return notes;
   }
   function itemNotes(index, it) {
     const lots = index.get(it.id) || [], name = P.L(it.name), u = P.L(it.unit);
-    const notes = lots.filter((l) => lotState(l) !== 'OK').map((l) => ({ kind: lotState(l) === 'EXPIRED' ? 'bad' : 'warn', text: lotState(l) === 'EXPIRED'
+    const notes = lots.filter((l) => !['OK', 'RECALLED'].includes(lotState(l))).map((l) => ({ kind: lotState(l) === 'EXPIRED' ? 'bad' : 'warn', text: lotState(l) === 'EXPIRED'
       ? P.t('sto.att.expired', { item: name, lot: l.lotNo, n: l.qty, unit: u }) : P.t('sto.att.soon', { item: name, lot: l.lotNo, date: P.fmt.date(l.expiry), n: l.qty, unit: u }), href: '#/store/stock/' + it.id }));
     const qty = onHand(index, it.id);
     if (qty < it.minStock) notes.push({ kind: 'warn', text: P.t('sto.att.low', { item: name, n: qty, unit: u, min: it.minStock }), href: '#/store/stock/' + it.id });
@@ -372,10 +507,13 @@
   const salesPage = () => UI.page({ title: P.t('sto.sales.title'), body: UI.section(null, table('sales', mine('retailSales').sort(byNewest), saleCols(), { search: true, onRow: (s) => go('sales/' + s.id) })) });
 
   function stockPage() {
-    const index = stockIndex(), filter = P.vs('sto.stockFilter', 'ALL');
+    const index = stockIndex(), filter = P.vs('sto.stockFilter', 'ALL'), toOrder = reorderLines().length, inbound = incoming().length, recalls = shopRecalls().length;
     const rows = mine('shopItems').map((it) => ({ it, qty: onHand(index, it.id), state: itemState(index, it), nearest: (index.get(it.id) || []).find(sellable), perDay: soldPerDay(it.id) }))
       .filter((r) => filter === 'ALL' || (filter === 'LOW' ? ['LOW', 'OUT'].includes(r.state) : r.state === 'SOON'));
-    return UI.page({ title: P.t('sto.tab.stock'), subtitle: P.t('sto.stock.sub'), body: [
+    return UI.page({ title: P.t('sto.tab.stock'), subtitle: P.t('sto.stock.sub'),
+      actions: [P.can('store.order') && toOrder ? UI.btn(P.t('sto.reorder', { n: toOrder }), reorderNow, 'primary') : null, UI.btn(P.t('sto.rcv.title') + (inbound ? ' (' + inbound + ')' : ''), () => go('receive'), 'ghost'),
+        recalls ? UI.btn(P.t('sto.rc.title') + ' (' + recalls + ')', () => go('recalls'), 'danger') : null],
+      body: [
       h('div', { class: 'seg', role: 'group' }, ['ALL', 'LOW', 'SOON'].map((f) => h('button', { type: 'button', class: f === filter ? 'on' : '', 'aria-pressed': f === filter ? 'true' : 'false', onclick: () => { P.vsSet('sto.stockFilter', f); P.render(); } }, P.t('sto.filter.' + f)))),
       UI.section(null, table('stock', rows, [
         col('item', 'sto.col.item', (r) => h('span', null, P.L(r.it.name), h('small', { class: 'muted' }, ' · ' + r.it.brand))),
@@ -479,6 +617,74 @@
     return UI.page({ title: P.t('sto.share.title'), subtitle: P.t('sto.share.sub'), body: [owner ? null : UI.note(P.t('sto.share.ownerOnly'), 'warn'), shop.links.map(block)] });
   }
 
+
+  // ---- receive, reorder and recall screens --------------------------------
+  const pname = (productId) => P.labelOf('products', productId);
+  function receivePage() {
+    const list = incoming(), can = P.can('store.receive');
+    const done = mine('shopReceipts').filter((r) => r.lines.length).sort(byNewest).slice(0, 8);
+    const card = (d) => {
+      const qty = P.vs('sto.rcv:' + d.id, d.lines.map((l) => l.qty));
+      return UI.section(P.t('sto.rcv.from', { no: d.no, tenant: P.tenant().name }), [
+        h('p', { class: 'muted' }, P.t('sto.rcv.status', { status: P.ts(d.status), date: P.fmt.date(d.deliveredAt || d.shippedAt || d.plannedDate) })),
+        table('rcv:' + d.id, d.lines.map((l, i) => Object.assign({ i }, l)), [
+          col('item', 'sto.col.item', (l) => pname(l.productId)), col('lot', 'sto.col.lot', (l) => lotInfo(l.lotId).lotNo || '—'), col('expiry', 'sto.col.expiry', (l) => P.fmt.date(lotInfo(l.lotId).expiryDate)),
+          col('shipped', 'sto.rcv.shipped', (l) => P.fmt.num(l.qty), 'right'),
+          col('got', 'sto.rcv.got', (l) => (can ? h('input', { class: 'inp num', type: 'number', min: 0, max: l.qty, value: qty[l.i], style: 'width:84px', 'aria-label': P.t('sto.rcv.got'), oninput: (e) => { qty[l.i] = e.target.value === '' ? 0 : Number(e.target.value); } }) : P.fmt.num(l.qty)), 'right'),
+        ]),
+      ], can ? [UI.btn(P.t('sto.rcv.confirm'), () => P.cmd('store.receive', () => { const r = receiveDelivery(d.id, qty); UI.toast(P.t(r.difference ? 'sto.rcv.diffDone' : 'sto.rcv.done', { no: d.no }), r.difference ? 'warn' : 'good'); P.render(); }), 'primary')] : null);
+    };
+    return UI.page({ title: P.t('sto.rcv.title'), subtitle: P.t('sto.rcv.sub'), back: { href: '#/store/stock', label: P.t('sto.tab.stock') },
+      actions: [can ? UI.btn(P.t('sto.rcv.manual'), manualModal, 'ghost') : null],
+      body: [list.length ? list.map(card) : UI.section(null, UI.empty(P.t('sto.rcv.none'))),
+        done.length ? UI.section(P.t('sto.rcv.recent'), table('rcvdone', done, [col('at', 'sto.col.time', (r) => P.fmt.datetime(r.at)), col('no', 'sto.rcv.delivery', (r) => r.deliveryNo),
+          col('lines', 'sto.rcv.lines', (r) => String(r.lines.length), 'right'), col('diff', 'sto.col.state', (r) => (r.difference ? UI.badge('PENDING', P.t('sto.rcv.diff'), 'warn') : UI.badge('OK', P.t('sto.rcv.full'), 'good')))])) : null] });
+  }
+  const manualModal = () => UI.formModal({
+    title: P.t('sto.rcv.manual'), intro: P.t('sto.rcv.manualIntro'), submitLabel: P.t('sto.rcv.confirm'),
+    fields: [{ name: 'itemId', type: 'select', label: 'sto.col.item', required: true, options: () => mine('shopItems').map((it) => ({ value: it.id, label: P.L(it.name) + ' · ' + it.brand })) },
+      { name: 'supplier', label: 'sto.f.supplier' }, { name: 'lotNo', label: 'sto.col.lot', required: true }, { name: 'expiry', type: 'date', label: 'sto.col.expiry', required: true }, { name: 'qty', type: 'number', label: 'sto.col.qty', required: true, min: 1 }],
+    onSubmit: (v) => P.cmd('store.receive.manual', () => { receiveManual(v); UI.close(); UI.toast(P.t('sto.rcv.manualDone'), 'good'); P.render(); }),
+  });
+  function reorderNow() {
+    const n = P.cmd('store.reorder', () => reorder());
+    if (!n) return;
+    UI.toast(P.t('sto.reordered', { n }), 'good');
+    P.auth.switchApp('dealer');
+    P.go('#/dealer/cart');
+  }
+  function recallsPage() {
+    const list = shopRecalls();
+    return UI.page({ title: P.t('sto.rc.title'), subtitle: P.t('sto.rc.sub'), body: UI.section(null, list.length ? table('recalls', list, [
+      col('no', 'sto.col.no', (v) => UI.link(v.recall.no, '#/store/recalls/' + v.id)), col('item', 'sto.col.item', (v) => pname(v.recall.productId)), col('lot', 'sto.col.lot', (v) => v.lotNos.join(', ')),
+      col('buyers', 'sto.rc.buyers', (v) => String(v.buyers.length), 'right'), col('contacted', 'sto.rc.contacted', (v) => v.contacted + ' / ' + v.buyers.length, 'right'), col('status', 'sto.col.state', (v) => UI.badge(v.recall.status)),
+    ]) : UI.empty(P.t('sto.rc.none'))) });
+  }
+  function recallPage({ id }) {
+    const v = shopRecalls().find((x) => x.id === id);
+    if (!v) return UI.page({ title: P.t('err.NOT_FOUND'), back: { href: '#/store/recalls', label: P.t('sto.rc.title') }, body: UI.empty(P.t('c.notFoundHint')) });
+    const index = stockIndex(), can = P.can('store.recall');
+    const left = [...index.values()].flat().filter((l) => v.keys.has(l.itemId + '|' + l.lotNo) && l.qty > 0);
+    const contactModal = (b) => UI.formModal({
+      title: P.t('sto.rc.contactTitle', { name: farmerName(b.farmerId) }), intro: P.t('sto.rc.contactIntro', { phone: (farmer(b.farmerId) || {}).phone || '—', qty: b.qty }), submitLabel: P.t('sto.rc.record'),
+      fields: [{ name: 'method', type: 'select', label: 'sto.rc.method', required: true, default: 'CALL', options: ['CALL', 'ZALO', 'VISIT'].map((m) => ({ value: m, label: P.t('sto.rc.m.' + m) })) }, { name: 'note', type: 'textarea', label: 'sto.rc.note' }],
+      onSubmit: (x) => P.cmd('store.recall.contact', () => { recordContact(v.id, b.farmerId, x.method, x.note); UI.close(); UI.toast(P.t('sto.rc.recorded'), 'good'); P.render(); }),
+    });
+    return UI.page({ title: P.t('sto.rc.one', { no: v.recall.no }), subtitle: pname(v.recall.productId) + ' · ' + P.t('sto.col.lot') + ' ' + v.lotNos.join(', '), back: { href: '#/store/recalls', label: P.t('sto.rc.title') },
+      actions: [can && left.length ? UI.btn(P.t('sto.rc.setAside', { n: P.sum(left, 'qty') }), () => UI.confirm({ text: P.t('sto.rc.setAsideConfirm'), yesLabel: P.t('sto.rc.setAsideYes'), onYes: () => P.cmd('store.recall.setAside', () => { setAside(v.id); UI.toast(P.t('sto.rc.setAsideDone'), 'good'); P.render(); }) }), 'danger') : null],
+      body: [UI.note(P.t('sto.rc.stop', { reason: v.recall.reason || v.recall.title || '' }), 'bad'),
+        UI.stats(UI.stat(P.t('sto.rc.onShelf'), P.fmt.num(P.sum(left, 'qty')), left.length ? P.t('sto.rc.cannotSell') : P.t('sto.rc.cleared'), left.length ? 'bad' : 'good'),
+          UI.stat(P.t('sto.rc.buyers'), String(v.buyers.length)), UI.stat(P.t('sto.rc.contacted'), v.contacted + ' / ' + v.buyers.length, null, v.contacted < v.buyers.length ? 'warn' : 'good'),
+          UI.stat(P.t('sto.rc.walkIns'), String(v.walkIns), P.t('sto.rc.walkInsHint'))),
+        UI.section(P.t('sto.rc.farmers'), [h('p', { class: 'muted' }, P.t('sto.rc.private')), table('rcb:' + v.id, v.buyers, [
+          col('farmer', 'sto.col.farmer', (b) => UI.link(farmerName(b.farmerId), '#/store/farmers/' + b.farmerId)), col('phone', 'sto.f.phone', (b) => (farmer(b.farmerId) || {}).phone || ''),
+          col('qty', 'sto.rc.bought', (b) => P.fmt.num(b.qty), 'right'), col('last', 'sto.col.lastBuy', (b) => P.fmt.date(b.lastAt)),
+          col('contact', 'sto.rc.contact', (b) => (b.contact ? [UI.badge('DONE', P.t('sto.rc.m.' + b.contact.method), 'good'), ' ', h('small', { class: 'muted' }, P.fmt.datetime(b.contact.at))] : UI.badge('PENDING', P.t('sto.rc.notYet'), 'warn'))),
+          col('x', 'sto.rc.action', (b) => (can ? UI.btn(P.t(b.contact ? 'sto.rc.again' : 'sto.rc.record'), () => contactModal(b), b.contact ? 'ghost' : 'primary') : '')),
+        ])]),
+      ] });
+  }
+
   // ---- manufacturer side: Dealer 360 › Sell-out and stock ----------------
   const STATE_TAG = { OK: 'sto.state.OK', LOW: 'sto.state.LOW', OUT: 'sto.state.OUT' };
   function sellOutTab(dealer) {
@@ -512,6 +718,9 @@
   page('farmers', farmersPage, 'store.read', { section: 'tab', order: 5, label: 'sto.tab.farmers' });
   page('reports', reportsPage, 'store.report', { section: 'tab', order: 6, label: 'sto.tab.reports' });
   page('share', sharePage, 'store.read', { section: 'tab', order: 7, label: 'sto.tab.share' });
+  page('receive', receivePage, 'store.read');
+  page('recalls', recallsPage, 'store.read');
+  page('recalls/:id', recallPage, 'store.read');
   page('sales', salesPage, 'store.read');
   page('sales/:id', salePage, 'store.read');
   page('stock/:id', stockItemPage, 'store.read');

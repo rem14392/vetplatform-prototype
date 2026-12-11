@@ -150,6 +150,8 @@ As the planner, release a production order against an approved formula. As an op
 7. **Chia sẻ / Sharing** (owner only): the shop chooses, per manufacturer, whether to share daily sell-out quantities, sell-out value and stock levels, and sees every past change. Farmers, the credit book, cost prices and other brands are never shared.
 8. On the manufacturer side, as Nguyễn Hải Đăng (LaSan) or Trần Minh Khang (An Khang), open the dealer (Ba Tri Thịnh or Hòa Bình) › **Bán ra và tồn kho / Sell-out and stock**: units sold, the 14-day trend, shop stock and days of cover. The same shared data adds a shop sell-out factor to dealer health, counts as an official channel in readiness, and shows in the departure simulation of Lý Thanh Tâm, Ba Tri Thịnh's primary. Phú Điền sees nothing from Hòa Bình, which shares only with An Khang.
 9. Turn sharing off in the shop: the manufacturer's tab says so, keeps what was shared up to that moment, and the health factor disappears.
+10. **Kho › Nhập hàng / Stock › Receive**: as Châu Văn Lợi, delivery GH-2612-0032 from An Khang waits with its lots and expiry filled in. Lower a quantity to record a shortfall; the dealer's An Khang team is told. **Đặt hàng** on the Stock screen puts the low An Khang products into the dealer-portal cart.
+11. **Recall to farmer level**: as An Khang QA, start a recall on lot TP2609-011 (Amoxi-K) from Traceability and approve it. In Hòa Bình's shop the lot can no longer be sold, the home page flags it, and **Thu hồi / Recalls** lists the farmers who bought it with their phone numbers; record each call and set the remaining stock aside. The recall's Dealers tab at An Khang shows only how many farmers were contacted.
 
 **Deliveries on the map, drivers and carriers (proposed in ADR 0006)**
 

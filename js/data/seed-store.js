@@ -1,7 +1,7 @@
 // Store app sample data: two invented dealer shops, each selling several brands, with 30 days of counter sales.
 (function (P) {
   const S = P.store.seed, D = P.days;
-  const G = { global: true, pack: 'store-2' };
+  const G = { global: true, pack: 'store-3' };
   const L = (vi, en) => ({ vi, en });
   const U = { pack: L('Gói', 'Pack'), vial: L('Lọ', 'Vial'), bottle: L('Chai', 'Bottle'), can: L('Can', 'Can'), bag: L('Bao', 'Bag'), box: L('Hộp', 'Box') };
 
@@ -125,6 +125,13 @@
     { id: 'ssh_bt_t4', shopId: 'shop_bt', tenantId: 't4', sellOut: true, value: false, stock: false, at: at(45, 10), by: 'u4_d5' },
     { id: 'ssh_bt_t4b', shopId: 'shop_bt', tenantId: 't4', sellOut: true, value: true, stock: true, at: at(20, 16), by: 'u4_d5' },
   ], G);
+  // deliveries already put on the shelf before the demo starts
+  S('shopReceipts', [
+    { id: 'srec_hb_1', shopId: 'shop_hb', tenantId: 't1', deliveryId: 'dl1', deliveryNo: 'GH-2609-0033', lines: [], difference: false, at: at(40, 9), by: 'u_dealer' },
+    { id: 'srec_bt_1', shopId: 'shop_bt', tenantId: 't4', deliveryId: 'dl4_1', deliveryNo: 'GH-2610-0098', lines: [], difference: false, at: at(39, 9), by: 'u4_d5' },
+    { id: 'srec_bt_2', shopId: 'shop_bt', tenantId: 't4', deliveryId: 'dl4_2', deliveryNo: 'GH-2611-0027', lines: [], difference: false, at: at(13, 9), by: 'u4_d5' },
+  ], G);
+  S('recallContacts', [], G);
   S('shopStockTx', () => history().stock, G);
   S('retailSales', () => history().sales, G);
   S('creditEntries', () => history().credit, G);
