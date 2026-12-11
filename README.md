@@ -147,6 +147,9 @@ As the planner, release a production order against an approved formula. As an op
 4. Credit book: who owes what and for how long; collect a repayment. Every sale on credit or repayment is a new line.
 5. Stock and Reports: lots and expiry by product, takings, margin and revenue by brand. The shop sells several brands, and its farmers stay with the shop.
 6. Nguyễn Thị Mai (staff) can sell and collect but does not see Reports.
+7. **Chia sẻ / Sharing** (owner only): the shop chooses, per manufacturer, whether to share daily sell-out quantities, sell-out value and stock levels, and sees every past change. Farmers, the credit book, cost prices and other brands are never shared.
+8. On the manufacturer side, as Nguyễn Hải Đăng (LaSan) or Trần Minh Khang (An Khang), open the dealer (Ba Tri Thịnh or Hòa Bình) › **Bán ra và tồn kho / Sell-out and stock**: units sold, the 14-day trend, shop stock and days of cover. The same shared data adds a shop sell-out factor to dealer health, counts as an official channel in readiness, and shows in the departure simulation of Lý Thanh Tâm, Ba Tri Thịnh's primary. Phú Điền sees nothing from Hòa Bình, which shares only with An Khang.
+9. Turn sharing off in the shop: the manufacturer's tab says so, keeps what was shared up to that moment, and the health factor disappears.
 
 **Deliveries on the map, drivers and carriers (proposed in ADR 0006)**
 

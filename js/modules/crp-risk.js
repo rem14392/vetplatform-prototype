@@ -47,6 +47,9 @@
     'risk.x.noPrimary': ['Đại lý không có người phụ trách chính', 'The dealer has no primary assignee'], 'risk.x.leaving': ['{name} đang rời đi hoặc bị hạn chế truy cập', '{name} is leaving or has restricted access'],
     'risk.x.continuity': ['{changes} lần đổi phụ trách chính trong 12 tháng; {days} ngày từ lần tương tác gần nhất; {overdue} cam kết quá hạn', '{changes} primary changes in 12 months; {days} days since the last interaction; {overdue} overdue commitments'],
     'risk.d.commercial': ['Hoạt động mua hàng', 'Commercial activity'], 'risk.d.engagement': ['Mức độ tương tác', 'Engagement'], 'risk.d.relationship': ['Ổn định quan hệ', 'Relationship stability'], 'risk.d.service': ['Chất lượng dịch vụ', 'Service quality'],
+    'risk.d.sellOut': ['Bán ra tại cửa hàng', 'Shop sell-out'], 'risk.src.SHARED': ['Cửa hàng chia sẻ', 'Shared by the shop'],
+    'risk.h.sellOut': ['Bán ra tại cửa hàng 14 ngày gần nhất thay đổi {pct}% so với 14 ngày trước, theo số liệu cửa hàng chia sẻ', 'Shop sell-out in the last 14 days changed {pct}% against the prior 14 days, from data the shop shares'],
+    'risk.act.h.sellOut': ['Hỏi đại lý về sức bán: bán ra giảm thường xảy ra trước khi đơn hàng giảm', 'Ask the dealer how products are selling: sell-out usually falls before orders do'],
     'risk.d.fulfilment': ['Giao hàng', 'Fulfilment'], 'risk.d.financial': ['Tài chính', 'Financial'], 'risk.d.concentration': ['Mức tập trung', 'Concentration'],
     'risk.h.commercial': ['Doanh thu 3 tháng gần nhất thay đổi {pct}% so với 3 tháng trước; {cancelled} đơn bị hủy trong 90 ngày', 'Revenue of the last 3 months changed {pct}% against the prior 3; {cancelled} orders cancelled in 90 days'],
     'risk.h.commercialNone': ['Chưa có lịch sử mua hàng', 'No purchase history yet'],
@@ -145,7 +148,7 @@
   const MODEL = 'RDS-1.0';
   const LEVELS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
   const WEIGHTS = { singleContact: 25, coverage: 20, corporate: 15, digital: 10, concentration: 10, backup: 10, continuity: 10 };
-  const HEALTH_WEIGHTS = { commercial: 25, engagement: 15, relationship: 15, service: 15, fulfilment: 10, financial: 15, concentration: 5 };
+  const HEALTH_WEIGHTS = { commercial: 25, engagement: 15, relationship: 15, service: 15, fulfilment: 10, financial: 15, concentration: 5, sellOut: 15 };
   const AT_RISK_SHARE = { LOW: 0.05, MEDIUM: 0.2, HIGH: 0.45, CRITICAL: 0.7 };
   const CORPORATE_ROLES = ['AREA_MANAGER', 'CUSTOMER_CARE', 'TECHNICAL_SUPPORT'];
   const TRIGGERS = ['RISK_THRESHOLD', 'MONITORING_BREACH', 'COMPLAINT', 'MANUAL', 'REACTIVATION'];
@@ -288,11 +291,18 @@
       const con = P.dnm.concentration(d.id), pct = Math.round(con.share * 100);
       return { value: con.total < 3 ? 50 : clamp(100 - (con.share - 0.5) * 200), explain: ['risk.h.concentration', { pct }], source: 'LIVE', inputs: {} };
     },
+    // only while the dealer's shop shares sell-out; falling sell-out shows before falling orders
+    sellOut(d) {
+      const r = P.svc.retail && P.svc.retail.sellOutReport(P.session.tenantId, d.id);
+      if (!r || !r.sellOut || r.change == null) return null;
+      const pct = Math.round(r.change * 100);
+      return { value: clamp(100 + r.change * 200), explain: ['risk.h.sellOut', { pct }], source: 'SHARED', inputs: { sellOutChangePct: pct } };
+    },
   };
   function health(dealerId) {
     const d = P.get('dealerAccounts', dealerId);
     if (!d) P.fail('NOT_FOUND');
-    const dimensions = Object.keys(H).map((key) => Object.assign({ key }, H[key](d)));
+    const dimensions = Object.keys(H).map((key) => { const x = H[key](d); return x && Object.assign({ key }, x); }).filter(Boolean);
     const score = weigh(dimensions, P.setting('healthWeights', HEALTH_WEIGHTS));
     return { score, status: healthOf(score), dimensions };
   }

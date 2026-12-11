@@ -1,7 +1,7 @@
 // Store app sample data: two invented dealer shops, each selling several brands, with 30 days of counter sales.
 (function (P) {
   const S = P.store.seed, D = P.days;
-  const G = { global: true, pack: 'store-1' };
+  const G = { global: true, pack: 'store-2' };
   const L = (vi, en) => ({ vi, en });
   const U = { pack: L('Gói', 'Pack'), vial: L('Lọ', 'Vial'), bottle: L('Chai', 'Bottle'), can: L('Can', 'Can'), bag: L('Bao', 'Bag'), box: L('Hộp', 'Box') };
 
@@ -119,6 +119,12 @@
       if (owed > 300000) credit.push({ id: 'ce_p_' + f + '_' + day, shopId, farmerId: f, amount: -Math.round(owed * 0.6 / 10000) * 10000, kind: 'PAYMENT', method: 'CASH', at: when, by: shopId === 'shop_hb' ? 'u_dealer' : 'u4_d5' });
     }
   }
+  // append-only: the latest row per shop and manufacturer is the current choice
+  S('shopShares', [
+    { id: 'ssh_hb_t1', shopId: 'shop_hb', tenantId: 't1', sellOut: true, value: true, stock: true, at: at(60, 9), by: 'u_dealer' },
+    { id: 'ssh_bt_t4', shopId: 'shop_bt', tenantId: 't4', sellOut: true, value: false, stock: false, at: at(45, 10), by: 'u4_d5' },
+    { id: 'ssh_bt_t4b', shopId: 'shop_bt', tenantId: 't4', sellOut: true, value: true, stock: true, at: at(20, 16), by: 'u4_d5' },
+  ], G);
   S('shopStockTx', () => history().stock, G);
   S('retailSales', () => history().sales, G);
   S('creditEntries', () => history().credit, G);

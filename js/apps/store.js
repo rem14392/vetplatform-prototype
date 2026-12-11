@@ -40,6 +40,31 @@
     'sto.rep.sub': ['30 ngày gần nhất', 'Last 30 days'], 'sto.rep.revenue': ['Doanh thu', 'Revenue'], 'sto.rep.margin': ['Lãi gộp', 'Gross margin'], 'sto.rep.avg': ['Trung bình mỗi đơn', 'Average sale'],
     'sto.rep.daily': ['Doanh thu 14 ngày gần nhất', 'Takings, last 14 days'], 'sto.rep.top': ['Bán chạy nhất', 'Best sellers'], 'sto.rep.brand': ['Doanh thu theo nhãn hàng', 'Revenue by brand'], 'sto.rep.mix': ['Hình thức thanh toán', 'Payment methods'],
     'sto.sales.title': ['Đơn bán', 'Sales'],
+    'sto.tab.share': ['Chia sẻ', 'Sharing'], 'sto.share.title': ['Chia sẻ dữ liệu với nhà sản xuất', 'Sharing data with manufacturers'],
+    'sto.share.sub': ['Dữ liệu của cửa hàng thuộc về cửa hàng. Bạn tự chọn chia sẻ gì với từng nhà sản xuất, và có thể tắt bất cứ lúc nào.', 'The shop’s data belongs to the shop. You choose what to share with each manufacturer, and can switch it off at any time.'],
+    'sto.share.sellOut': ['Số lượng bán ra hằng ngày', 'Daily sell-out quantities'], 'sto.share.value': ['Doanh thu bán ra', 'Sell-out value'], 'sto.share.stock': ['Mức tồn kho', 'Stock levels'],
+    'sto.share.valueText': ['Doanh thu bán ra mỗi ngày của các sản phẩm {tenant} theo giá bán lẻ của cửa hàng. Chỉ chia sẻ được khi đang chia sẻ số lượng.', 'Daily takings for {tenant} products at the shop’s retail prices. Only available while quantities are shared.'],
+    'sto.share.sellOutText': ['Tổng số lượng bán ra mỗi ngày của các sản phẩm {tenant}. Giúp {tenant} giao hàng kịp lúc và tư vấn đúng mặt hàng.', 'Daily quantities sold of {tenant} products. Helps {tenant} deliver on time and advise on the right products.'],
+    'sto.share.stockText': ['Tồn kho hiện tại các sản phẩm {tenant} và số ngày đủ bán. Chỉ chia sẻ được khi đang chia sẻ số lượng.', 'Current stock of {tenant} products and days of cover. Only available while quantities are shared.'],
+    'sto.share.never': ['Không bao giờ chia sẻ: khách hàng của cửa hàng, sổ nợ, giá nhập và hàng của nhãn khác.', 'Never shared: the shop’s farmers, credit book, cost prices and other brands.'],
+    'sto.share.on': ['Đang chia sẻ', 'Shared'], 'sto.share.off': ['Không chia sẻ', 'Not shared'],
+    'sto.share.turnOn': ['Bật chia sẻ', 'Start sharing'], 'sto.share.turnOff': ['Tắt chia sẻ', 'Stop sharing'],
+    'sto.share.confirmOff': ['Ngừng chia sẻ {what} với {tenant}? Số liệu đã chia sẻ trước hôm nay vẫn được {tenant} giữ; từ nay không gửi thêm.', 'Stop sharing {what} with {tenant}? What was shared before today stays with {tenant}; nothing new is sent from now on.'],
+    'sto.share.confirmOn': ['Bắt đầu chia sẻ {what} với {tenant}? Bạn có thể tắt lại bất cứ lúc nào.', 'Start sharing {what} with {tenant}? You can switch it off at any time.'],
+    'sto.share.saved': ['Đã cập nhật lựa chọn chia sẻ với {tenant}', 'Sharing with {tenant} updated'], 'sto.share.history': ['Lịch sử thay đổi', 'History of changes'],
+    'sto.share.ownerOnly': ['Chỉ chủ cửa hàng được thay đổi việc chia sẻ.', 'Only the shop owner can change sharing.'],
+    'sto.col.changedAt': ['Thời điểm', 'When'], 'sto.col.changedBy': ['Người thay đổi', 'Changed by'],
+    'err.STORE_SHARE_NEEDS_SELLOUT': ['Cần chia sẻ số lượng bán ra trước', 'Share sell-out quantities first'],
+    'so.valueOff': ['Cửa hàng không chia sẻ doanh thu bán ra; chỉ có số lượng.', 'The shop does not share sell-out value; quantities only.'],
+    'tab.sellOut': ['Bán ra và tồn kho', 'Sell-out and stock'],
+    'so.onNote': ['{shop} chia sẻ tổng bán ra hằng ngày các sản phẩm {tenant} từ {date}. Không bao gồm khách hàng, giá nhập hay nhãn hàng khác của cửa hàng.', '{shop} shares daily sell-out of {tenant} products since {date}. It never includes the shop’s farmers, cost prices or other brands.'],
+    'so.offNote': ['{shop} đã tắt chia sẻ bán ra ngày {date}. Số liệu chia sẻ đến ngày đó vẫn được giữ. Việc chia sẻ là tự nguyện; nếu cần trao đổi, nhờ chăm sóc đại lý liên hệ cửa hàng.', '{shop} stopped sharing sell-out on {date}. What was shared up to then is kept. Sharing is the shop’s choice; if it needs discussing, ask dealer care to talk to the shop.'],
+    'so.stockOff': ['Cửa hàng không chia sẻ mức tồn kho.', 'The shop does not share stock levels.'],
+    'so.value30': ['Bán ra 30 ngày', 'Sell-out, 30 days'], 'so.qty30': ['Số lượng bán ra', 'Units sold'], 'so.change': ['So với 14 ngày trước', 'Against the prior 14 days'],
+    'so.atRisk': ['Sản phẩm sắp hết', 'Products running low'], 'so.atRiskHint': ['đủ bán dưới {n} ngày', 'under {n} days of cover'], 'so.lastSync': ['Cập nhật lần cuối', 'Last update'], 'so.daily': ['Mỗi ngày lúc 6:00', 'Daily at 6:00'],
+    'so.byDay': ['Số lượng bán ra 14 ngày gần nhất', 'Units sold, last 14 days'], 'so.byProduct': ['Theo sản phẩm', 'By product'],
+    'so.col.product': ['Sản phẩm', 'Product'], 'so.col.qty30': ['Bán 30 ngày', 'Sold, 30 days'], 'so.col.value30': ['Doanh thu bán ra', 'Sell-out value'], 'so.col.trend': ['Xu hướng 14 ngày', '14-day trend'],
+    'so.col.onHand': ['Tồn tại cửa hàng', 'Shop stock'], 'so.col.cover': ['Đủ bán', 'Days of cover'], 'so.col.state': ['Tình trạng', 'Status'],
     'err.STORE_NO_SHOP': ['Đại lý này chưa dùng ứng dụng Cửa hàng', 'This dealer does not use the Store app'], 'err.STORE_CART_EMPTY': ['Chưa có sản phẩm nào trong đơn', 'The sale has no products'],
     'err.STORE_NOT_ENOUGH': ['{item} chỉ còn {n} trong các lô còn hạn', 'Only {n} of {item} left in unexpired lots'], 'err.STORE_RX_REQUIRED': ['{item} là thuốc kê đơn: cần ghi số đơn thuốc', '{item} needs a prescription: record its number'],
     'err.STORE_CREDIT_NEEDS_FARMER': ['Bán chịu cần chọn khách hàng', 'A credit sale needs a named farmer'],
@@ -70,9 +95,10 @@
   const farmerName = (id) => (farmer(id) || {}).name || P.t('sto.walkIn');
 
   // ---- stock: lots are derived from the ledger, never stored -------------
-  function stockIndex() {
+  function stockIndex(shopId) {
     const index = new Map();
-    const byLot = P.groupBy(mine('shopStockTx'), (t) => t.itemId + '|' + t.lotNo);
+    const id = shopId || (P.shop() || {}).id;
+    const byLot = P.groupBy(P.where('shopStockTx', (t) => t.shopId === id), (t) => t.itemId + '|' + t.lotNo);
     for (const key in byLot) addLot(index, byLot[key]);
     for (const lots of index.values()) lots.sort(byExpiry);
     return index;
@@ -154,6 +180,72 @@
     P.audit('CREDIT_COLLECTED', 'farmer', farmerId, { amount });
   }
   P.storeCmd = { sell, collect, stockIndex, balanceOf, onHand };
+
+  // ---- data sharing with manufacturers (RETAIL-003..005): opt-in per kind, revocable, history kept ----
+  const SHARE_KINDS = ['sellOut', 'value', 'stock'];
+  const LOW_COVER_DAYS = 14;
+  const shopFor = (tenantId, dealerId) => P.find('shops', (s) => s.links.some((l) => l.tenantId === tenantId && l.dealerAccountId === dealerId)) || null;
+  const shareHistory = (shopId, tenantId) => P.where('shopShares', (x) => x.shopId === shopId && x.tenantId === tenantId).sort((a, b) => P.collate(a.at, b.at));
+  const currentShare = (shopId, tenantId) => shareHistory(shopId, tenantId).slice(-1)[0] || null;
+  function sharedWindows(history, kind) {
+    const wins = [];
+    for (const x of history) {
+      const open = wins.length && !wins[wins.length - 1][1];
+      if (x[kind] && !open) wins.push([x.at, null]);
+      if (!x[kind] && open) wins[wins.length - 1][1] = x.at;
+    }
+    return wins;
+  }
+  const inWindow = (wins, at) => wins.some(([from, to]) => at >= from && (!to || at < to));
+  function sharing(tenantId, dealerId) {
+    const shop = shopFor(tenantId, dealerId);
+    const history = shop ? shareHistory(shop.id, tenantId) : [];
+    const now = history.slice(-1)[0] || {};
+    const lastOn = (kind) => { const w = sharedWindows(history, kind).slice(-1)[0]; return w ? { from: w[0], to: w[1] } : null; };
+    return { shop, history, sellOut: !!now.sellOut, value: !!now.value, stock: !!now.stock, everValue: history.some((x) => x.value), sellOutSpan: lastOn('sellOut') };
+  }
+  // what the manufacturer receives: daily totals of its own products, never farmers, costs or other brands
+  function sharedSellOut(tenantId, dealerId, days) {
+    const s = sharing(tenantId, dealerId);
+    if (!s.shop) return [];
+    const wins = sharedWindows(s.history, 'sellOut'), valueWins = sharedWindows(s.history, 'value');
+    const items = new Map(P.where('shopItems', (it) => it.shopId === s.shop.id && it.productRef && it.productRef.tenantId === tenantId).map((it) => [it.id, it]));
+    const from = new Date(Date.now() - days * 864e5).toISOString();
+    return P.where('retailSales', (x) => x.shopId === s.shop.id && x.at >= from && inWindow(wins, x.at))
+      .flatMap((x) => x.lines.filter((l) => items.has(l.itemId)).map((l) => ({ date: x.at.slice(0, 10), productId: items.get(l.itemId).productRef.productId, itemId: l.itemId, qty: l.qty, value: inWindow(valueWins, x.at) ? l.qty * l.price : null })));
+  }
+  function sellOutReport(tenantId, dealerId) {
+    const s = sharing(tenantId, dealerId);
+    if (!s.shop) return null;
+    const lines = sharedSellOut(tenantId, dealerId, 30), d14 = P.days(-14), d28 = P.days(-28);
+    const index = s.stock ? stockIndex(s.shop.id) : null;
+    const items = P.where('shopItems', (it) => it.shopId === s.shop.id && it.productRef && it.productRef.tenantId === tenantId);
+    const rows = items.map((it) => {
+      const mine30 = lines.filter((l) => l.itemId === it.id), perDay = P.sum(mine30, 'qty') / 30;
+      const qty = index ? onHand(index, it.id) : null;
+      const cover = qty == null ? null : perDay ? Math.floor(qty / perDay) : null;
+      const state = qty == null ? null : qty <= 0 ? 'OUT' : (cover != null && cover < LOW_COVER_DAYS) || qty < it.minStock ? 'LOW' : 'OK';
+      return { id: it.id, productId: it.productRef.productId, name: it.name, unit: it.unit, qty30: P.sum(mine30, 'qty'), value30: P.sum(mine30, 'value'),
+        recent: P.sum(mine30.filter((l) => l.date >= d14), 'qty'), prior: P.sum(mine30.filter((l) => l.date >= d28 && l.date < d14), 'qty'), onHand: qty, cover, state };
+    }).sort((a, b) => b.value30 - a.value30);
+    const recent = P.sum(rows, 'recent'), prior = P.sum(rows, 'prior');
+    return Object.assign(s, { rows, lines, value30: P.sum(rows, 'value30'), qty30: P.sum(rows, 'qty30'), recent, prior, change: prior ? (recent - prior) / prior : null, atRisk: rows.filter((r) => r.state === 'LOW' || r.state === 'OUT').length });
+  }
+  function setShare(tenantId, patch) {
+    P.requireCan('store.share');
+    const shop = P.shop();
+    if (!shop || !shop.links.some((l) => l.tenantId === tenantId)) P.fail('STORE_NO_SHOP');
+    const now = currentShare(shop.id, tenantId) || {};
+    const next = Object.assign({ sellOut: !!now.sellOut, value: !!now.value, stock: !!now.stock }, patch);
+    if ((patch.stock || patch.value) && !next.sellOut) P.fail('STORE_SHARE_NEEDS_SELLOUT');
+    if (!next.sellOut) Object.assign(next, { value: false, stock: false });
+    const flags = { sellOut: !!next.sellOut, value: !!next.value, stock: !!next.stock };
+    const row = P.insert('shopShares', Object.assign({ shopId: shop.id, tenantId, at: P.now(), by: P.session.userId }, flags));
+    P.audit('SHOP_SHARE_CHANGED', 'shop', shop.id, Object.assign({ tenantId }, flags));
+    P.emit('ShopShareChanged', Object.assign({ shopId: shop.id, tenantId }, flags));
+    return row;
+  }
+  P.svc.retail = { shopFor, sharing, sharedSellOut, sellOutReport, setShare, LOW_COVER_DAYS };
 
   const collectModal = (f) => UI.formModal({
     title: P.t('sto.collectTitle', { name: f.name }), intro: P.t('sto.collectIntro', { name: f.name, amount: money(balanceOf(f.id)) }), submitLabel: P.t('sto.collect'),
@@ -366,6 +458,52 @@
     ] });
   }
 
+
+  function sharePage() {
+    const shop = P.shop(), owner = P.can('store.share');
+    const tenantName = (id) => ((P.db.tenants || []).find((t) => t.id === id) || {}).name || id;
+    const toggle = (tenantId, kind, on) => UI.confirm({
+      text: P.t(on ? 'sto.share.confirmOn' : 'sto.share.confirmOff', { what: P.t('sto.share.' + kind).toLowerCase(), tenant: tenantName(tenantId) }), danger: !on, yesLabel: P.t(on ? 'sto.share.turnOn' : 'sto.share.turnOff'),
+      onYes: () => P.cmd('store.share.set', () => { P.svc.retail.setShare(tenantId, { [kind]: on }); UI.toast(P.t('sto.share.saved', { tenant: tenantName(tenantId) }), 'good'); P.render(); }),
+    });
+    const block = (link) => {
+      const s = P.svc.retail.sharing(link.tenantId, link.dealerAccountId), tenant = tenantName(link.tenantId);
+      const row = (kind) => h('div', { class: 'sto-share-row' },
+        h('div', null, h('strong', null, P.t('sto.share.' + kind)), ' ', UI.badge(s[kind] ? 'YES' : 'NO', P.t(s[kind] ? 'sto.share.on' : 'sto.share.off'), s[kind] ? 'good' : 'neutral'), h('p', { class: 'muted' }, P.t('sto.share.' + kind + 'Text', { tenant }))),
+        owner && (kind === 'sellOut' || s.sellOut) ? UI.btn(P.t(s[kind] ? 'sto.share.turnOff' : 'sto.share.turnOn'), () => toggle(link.tenantId, kind, !s[kind]), s[kind] ? 'ghost' : 'primary') : null);
+      return UI.section(tenant, [SHARE_KINDS.map(row), UI.note(P.t('sto.share.never')),
+        s.history.length ? h('div', null, h('h3', { class: 'form-heading' }, P.t('sto.share.history')), table('share:' + link.tenantId, s.history.slice().reverse(), [
+          col('at', 'sto.col.changedAt', (x) => P.fmt.datetime(x.at)), col('by', 'sto.col.changedBy', (x) => P.userName(x.by)),
+          col('sellOut', 'sto.share.sellOut', (x) => P.t(x.sellOut ? 'sto.share.on' : 'sto.share.off')), col('value', 'sto.share.value', (x) => P.t(x.value ? 'sto.share.on' : 'sto.share.off')), col('stock', 'sto.share.stock', (x) => P.t(x.stock ? 'sto.share.on' : 'sto.share.off'))])) : null]);
+    };
+    return UI.page({ title: P.t('sto.share.title'), subtitle: P.t('sto.share.sub'), body: [owner ? null : UI.note(P.t('sto.share.ownerOnly'), 'warn'), shop.links.map(block)] });
+  }
+
+  // ---- manufacturer side: Dealer 360 › Sell-out and stock ----------------
+  const STATE_TAG = { OK: 'sto.state.OK', LOW: 'sto.state.LOW', OUT: 'sto.state.OUT' };
+  function sellOutTab(dealer) {
+    const r = sellOutReport(P.session.tenantId, dealer.id), tenant = P.tenant().name;
+    const days = Array.from({ length: 14 }, (_, i) => P.days(i - 13)), byDay = P.groupBy(r.lines, 'date');
+    const pct = r.change == null ? null : Math.round(r.change * 100);
+    const note = r.sellOut
+      ? UI.note(P.t('so.onNote', { shop: r.shop.name, tenant, date: P.fmt.date(r.sellOutSpan.from) }), 'good')
+      : UI.note(P.t('so.offNote', { shop: r.shop.name, date: P.fmt.date((r.sellOutSpan && r.sellOutSpan.to) || P.today()) }), 'info');
+    return [note,
+      UI.stats(r.everValue ? UI.stat(P.t('so.value30'), P.fmt.money(r.value30)) : null, UI.stat(P.t('so.qty30'), P.fmt.num(r.qty30)),
+        UI.stat(P.t('so.change'), pct == null ? '—' : (pct > 0 ? '+' : '') + pct + '%', null, pct != null && pct <= -20 ? 'bad' : pct != null && pct < 0 ? 'warn' : null),
+        r.stock ? UI.stat(P.t('so.atRisk'), String(r.atRisk), P.t('so.atRiskHint', { n: LOW_COVER_DAYS }), r.atRisk ? 'warn' : null) : null,
+        UI.stat(P.t('so.lastSync'), r.sellOut ? P.fmt.date(P.today()) : '—', r.sellOut ? P.t('so.daily') : null)),
+      UI.section(P.t('so.byDay'), UI.bars(days.map((d) => ({ label: P.fmt.date(d).slice(0, 5), value: P.sum(byDay[d] || [], 'qty') })), { fmt: (v) => P.fmt.num(v) })),
+      UI.section(P.t('so.byProduct'), [r.value ? null : UI.note(P.t('so.valueOff')), r.stock ? null : UI.note(P.t('so.stockOff')), table('so:' + dealer.id, r.rows, [
+        col('product', 'so.col.product', (x) => P.L(x.name)), col('qty30', 'so.col.qty30', (x) => P.fmt.num(x.qty30) + ' ' + P.L(x.unit), 'right'), r.everValue ? col('value30', 'so.col.value30', (x) => money(x.value30), 'right') : null,
+        col('trend', 'so.col.trend', (x) => (x.prior ? Math.round(((x.recent - x.prior) / x.prior) * 100) + '%' : '—'), 'right'),
+        r.stock ? col('onHand', 'so.col.onHand', (x) => P.fmt.num(x.onHand), 'right') : null, r.stock ? col('cover', 'so.col.cover', (x) => (x.cover == null ? '—' : P.t('sto.days', { n: x.cover })), 'right') : null,
+        r.stock ? col('state', 'so.col.state', (x) => UI.badge(x.state, P.t(STATE_TAG[x.state]), STATE_KIND[x.state])) : null,
+      ].filter(Boolean))]),
+    ];
+  }
+  if (P.entities.dealerAccount) P.entities.dealerAccount.tabs.push({ key: 'sellOut', show: (r) => sharing(P.session.tenantId, r.id).history.length > 0, render: sellOutTab });
+
   const page = (path, render, perm, nav) => P.page({ app: 'store', path, perm, render: guarded(render), nav });
   page('', homePage, 'store.read', { section: 'tab', order: 1, label: 'sto.tab.home' });
   page('sell', sellPage, 'store.sell', { section: 'tab', order: 2, label: 'sto.tab.sell' });
@@ -373,6 +511,7 @@
   page('credit', creditPage, 'store.read', { section: 'tab', order: 4, label: 'sto.tab.credit' });
   page('farmers', farmersPage, 'store.read', { section: 'tab', order: 5, label: 'sto.tab.farmers' });
   page('reports', reportsPage, 'store.report', { section: 'tab', order: 6, label: 'sto.tab.reports' });
+  page('share', sharePage, 'store.read', { section: 'tab', order: 7, label: 'sto.tab.share' });
   page('sales', salesPage, 'store.read');
   page('sales/:id', salePage, 'store.read');
   page('stock/:id', stockItemPage, 'store.read');

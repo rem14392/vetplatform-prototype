@@ -755,3 +755,6 @@ a.card:hover { border-color: var(--line-strong); }
 .tip-bubble { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 8px; background: #102a25; color: #f2f7f5; font-size: 12.5px; font-weight: 400; line-height: 1.45; text-transform: none; letter-spacing: 0; box-shadow: var(--shadow-lg); pointer-events: none; display: none; }
 :root[data-theme="dark"] .tip-bubble { background: #e4ece9; color: #0f2924; }
 @media (pointer: coarse) { .tip-i { width: 20px; height: 20px; font-size: 12px; } }
+.sto-share-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line, rgba(15, 41, 36, .1)); }
+.sto-share-row p { margin: 4px 0 0; }
+@media (max-width: 760px) { .sto-share-row { flex-direction: column; } }

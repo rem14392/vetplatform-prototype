@@ -46,7 +46,8 @@
     'cont.k.backup': ['Có người dự phòng đang hiệu lực', 'An active backup assignee exists'],
     'cont.k.second': ['Ít nhất hai người nội bộ có quan hệ với đại lý', 'At least two internal people know the dealer'],
     'cont.k.documented': ['Lịch sử tương tác được ghi nhận đều đặn', 'Interactions are recorded regularly'],
-    'cont.k.portal': ['Đại lý dùng kênh chính thức của công ty (Cổng đại lý)', 'The dealer uses the company’s own channel (dealer portal)'],
+    'cont.k.portal': ['Đại lý dùng kênh chính thức của công ty (Cổng đại lý, hoặc ứng dụng Cửa hàng có chia sẻ bán ra)', 'The dealer uses an official channel (dealer portal, or the Store app sharing sell-out)'],
+    'cont.shopData': ['Bán ra cửa hàng', 'Shop sell-out'], 'cont.shopVisible': ['Thấy ngay từ ngày đầu', 'Visible from day one'], 'cont.shopNone': ['Không có', 'Not available'],
     'cont.k.commitments': ['Không có cam kết nào quá hạn', 'No commitment is overdue'],
     'cont.k.contacts': ['Có từ hai người liên hệ, gồm người quyết định', 'Two or more contacts including the decision maker'],
     'cont.k.care': ['Có chăm sóc đại lý hoặc quản lý khu vực phụ trách', 'Dealer care or an area manager is assigned'],
@@ -72,13 +73,14 @@
     { key: 'commitments', weight: 10 }, { key: 'contacts', weight: 10 }, { key: 'care', weight: 5 },
   ];
   const since = (days) => new Date(Date.now() - days * 864e5).toISOString();
+  const shopShares = (dealerId) => !!(P.svc.retail && P.svc.retail.sharing(P.session.tenantId, dealerId).sellOut);
   const recentPeople = (dealerId) => new Set(P.where('relationshipTouchpoints', (t) => t.dealerAccountId === dealerId && t.occurredAt >= since(180)).map((t) => t.performedBy));
 
   const tests = {
     backup: (d, roles) => roles.has('BACKUP'),
     second: (d) => recentPeople(d.id).size >= 2,
     documented: (d) => { const tps = P.where('relationshipTouchpoints', (t) => t.dealerAccountId === d.id && t.occurredAt >= since(365)); return tps.length >= 3 && tps.some((t) => t.occurredAt >= since(45)); },
-    portal: (d) => !!d.portalActive,
+    portal: (d) => !!d.portalActive || shopShares(d.id),
     commitments: (d) => !P.find('relationshipCommitments', (c) => c.dealerAccountId === d.id && (c.status === 'OVERDUE' || (['OPEN', 'IN_PROGRESS'].includes(c.status) && c.dueDate < P.today()))),
     contacts: (d) => { const cs = P.where('dealerContacts', (c) => c.dealerAccountId === d.id); return cs.length >= 2 && cs.some((c) => c.isDecisionMaker); },
     care: (d, roles) => roles.has('CUSTOMER_CARE') || roles.has('AREA_MANAGER'),
@@ -276,6 +278,7 @@
           { key: 'revenue', label: () => P.t('cont.revenue'), align: 'right', render: (x) => h('span', { title: P.fmt.money(x.revenue) }, P.fmt.vnd(x.revenue)) },
           { key: 'atStake', label: () => P.t('cont.atStake'), align: 'right', render: (x) => h('span', { title: P.fmt.money(x.atStake) }, P.fmt.vnd(x.atStake)) },
           { key: 'score', label: () => P.t('cont.readiness'), render: (x) => readinessBadge(x.readiness.score) },
+          { key: 'shop', label: () => P.t('cont.shopData'), render: (x) => (shopShares(x.id) ? UI.badge('YES', P.t('cont.shopVisible'), 'good') : h('span', { class: 'muted' }, P.t('cont.shopNone'))) },
           { key: 'gaps', label: () => P.t('cont.gap'), render: (x) => h('div', { class: 'actions' }, x.readiness.checks.filter((c) => !c.ok).slice(0, 3).map((c) => fixButton(x.dealer, c.key))) },
           plan.length ? { key: 'proposed', label: () => P.t('cont.proposed'), render: proposed } : null,
         ] })),
